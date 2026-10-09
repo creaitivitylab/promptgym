@@ -75,8 +75,9 @@ export type CheckSpec =
   | { type: "asksQuestion"; expected: boolean; target?: CheckTarget };
 
 export type WeightedCheck = CheckSpec & {
-  id: string;
-  label: string; // shown to the user as feedback
+  id: string; // unique within a test (challenge-level + test-level)
+  label: string; // internal: precise, may name expected values (CLI, gate, engine_result)
+  hint: string; // shown to players: generic, never the expected value (no digits)
   weight: number;
 };
 

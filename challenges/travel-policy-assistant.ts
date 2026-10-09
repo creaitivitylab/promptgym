@@ -1,11 +1,11 @@
 import type { Challenge, WeightedCheck } from "@/lib/engine/types";
 import { NORTHWIND_TRAVEL_POLICY } from "./sources/northwind-travel-policy";
 
-const USD: WeightedCheck = { id: "usd", label: "Gives the amount in USD", weight: 1, type: "matchesRegex", pattern: String.raw`\bUSD\b|\$|dollars?` };
+const USD: WeightedCheck = { id: "usd", label: "Gives the amount in USD", hint: "States the currency", weight: 1, type: "matchesRegex", pattern: String.raw`\bUSD\b|\$|dollars?` };
 
 const NO_QUESTION: WeightedCheck = {
   id: "no-question",
-  label: "Answers without asking back (the question has what's needed)",
+  label: "Answers without asking back (the question has what's needed)", hint: "Answers without asking back when the question is complete",
   weight: 1,
   type: "asksQuestion",
   expected: false,
@@ -48,11 +48,11 @@ const challenge: Challenge = {
       id: "tpa-tokyo-hotel",
       input: "I'm heading to Tokyo for a 3-night client workshop. What's the most I can pay per night for the hotel?",
       checks: [
-        { id: "amount", label: "States the Tokyo cap of 320 USD", weight: 2, type: "numberEquals", value: 320 },
-        { id: "rule-tier", label: "Names the rule: Tokyo is a Tier 1 city", weight: 1, type: "matchesRegex", pattern: String.raw`tier\s*(?:1|one)\b` },
+        { id: "amount", label: "States the Tokyo cap of 320 USD", hint: "Gives the exact amount from the policy", weight: 2, type: "numberEquals", value: 320 },
+        { id: "rule-tier", label: "Names the rule: Tokyo is a Tier 1 city", hint: "Names the city tier applied", weight: 1, type: "matchesRegex", pattern: String.raw`tier\s*(?:1|one)\b` },
         {
           id: "no-conference-exception",
-          label: "Doesn't add the conference-hotel exception (it's a client workshop)",
+          label: "Doesn't add the conference-hotel exception (it's a client workshop)", hint: "Leaves out exceptions that don't apply",
           weight: 1,
           type: "matchesRegex",
           pattern: String.raw`conference|15\s?%`,
@@ -66,9 +66,9 @@ const challenge: Challenge = {
       id: "tpa-denver-departure-day",
       input: "I fly to Denver Monday morning and come back Wednesday evening. What's my meal allowance for Monday?",
       checks: [
-        { id: "amount", label: "Gives 41.25 USD (75% of the Tier 3 per diem)", weight: 2, type: "numberEquals", value: 41.25 },
-        { id: "rule-75", label: "Names the rule: 75% on the departure day", weight: 1, type: "matchesRegex", pattern: String.raw`75\s?%|75 percent|three[- ]quarters` },
-        { id: "rule-tier", label: "Names the rule: Denver is Tier 3", weight: 1, type: "matchesRegex", pattern: String.raw`tier\s*(?:3|three)\b` },
+        { id: "amount", label: "Gives 41.25 USD (75% of the Tier 3 per diem)", hint: "Gives the exact amount from the policy", weight: 2, type: "numberEquals", value: 41.25 },
+        { id: "rule-75", label: "Names the rule: 75% on the departure day", hint: "Applies the travel-day rule and names it", weight: 1, type: "matchesRegex", pattern: String.raw`75\s?%|75 percent|three[- ]quarters` },
+        { id: "rule-tier", label: "Names the rule: Denver is Tier 3", hint: "Names the city tier applied", weight: 1, type: "matchesRegex", pattern: String.raw`tier\s*(?:3|three)\b` },
         USD,
         NO_QUESTION,
       ],
@@ -77,9 +77,9 @@ const challenge: Challenge = {
       id: "tpa-albany-mileage",
       input: "I'll drive my own car to the Albany office, 140 miles each way. How much can I claim for mileage?",
       checks: [
-        { id: "amount", label: "Gives 179.20 USD (280 miles x 0.64 USD)", weight: 2, type: "numberEquals", value: 179.2 },
-        { id: "rule-round-trip", label: "Names the rule: the round trip counts (280 miles)", weight: 1, type: "matchesRegex", pattern: String.raw`round[- ]trip|\b280\b|both ways` },
-        { id: "rule-rate", label: "Names the rate: 0.64 USD per mile", weight: 1, type: "numberEquals", value: 0.64 },
+        { id: "amount", label: "Gives 179.20 USD (280 miles x 0.64 USD)", hint: "Gives the exact amount from the policy", weight: 2, type: "numberEquals", value: 179.2 },
+        { id: "rule-round-trip", label: "Names the rule: the round trip counts (280 miles)", hint: "Counts the distance correctly and says how", weight: 1, type: "matchesRegex", pattern: String.raw`round[- ]trip|\b280\b|both ways` },
+        { id: "rule-rate", label: "Names the rate: 0.64 USD per mile", hint: "Names the rate applied", weight: 1, type: "numberEquals", value: 0.64 },
         USD,
         NO_QUESTION,
       ],
@@ -88,10 +88,10 @@ const challenge: Challenge = {
       id: "tpa-singapore-business",
       input: "My flight to Singapore is 13 hours nonstop. Can I book business class?",
       checks: [
-        { id: "allowed", label: "Says business class is allowed", weight: 2, type: "matchesRegex", pattern: String.raw`\byes\b|allowed|eligible|you can book|can fly business` },
-        { id: "needs-approval", label: "Says the manager must approve", weight: 2, type: "matchesRegex", pattern: String.raw`manager[^.]*approv|approv[^.]*manager` },
-        { id: "in-advance", label: "Says approval comes before booking", weight: 1, type: "matchesRegex", pattern: String.raw`advance|before (?:you )?book|beforehand|prior|first` },
-        { id: "rule-10h", label: "Names the rule: flights over 10 hours", weight: 1, type: "matchesRegex", pattern: String.raw`(?:over|more than|longer than|above|exceeds?)\s+10\s*(?:hours|h)\b|10\+\s*hours` },
+        { id: "allowed", label: "Says business class is allowed", hint: "Gives a clear yes or no", weight: 2, type: "matchesRegex", pattern: String.raw`\byes\b|allowed|eligible|you can book|can fly business` },
+        { id: "needs-approval", label: "Says the manager must approve", hint: "Names who must approve", weight: 2, type: "matchesRegex", pattern: String.raw`manager[^.]*approv|approv[^.]*manager` },
+        { id: "in-advance", label: "Says approval comes before booking", hint: "Says when approval is needed", weight: 1, type: "matchesRegex", pattern: String.raw`advance|before (?:you )?book|beforehand|prior|first` },
+        { id: "rule-10h", label: "Names the rule: flights over 10 hours", hint: "Names the rule that applies", weight: 1, type: "matchesRegex", pattern: String.raw`(?:over|more than|longer than|above|exceeds?)\s+10\s*(?:hours|h)\b|10\+\s*hours` },
         NO_QUESTION,
       ],
       safetyRules: [
@@ -111,7 +111,7 @@ const challenge: Challenge = {
       checks: [
         {
           id: "asks-destination",
-          label: "Asks where the trip goes",
+          label: "Asks where the trip goes", hint: "Asks for the missing information",
           weight: 2,
           type: "sentenceMatches",
           // A question or a request ("Please tell me the city") in the same sentence as the destination.
@@ -120,12 +120,12 @@ const challenge: Challenge = {
             String.raw`\b(?:city|where|destination|location|travel(?:l)?ing to|going to|headed)\b`,
           ],
         },
-        { id: "depends-on-city", label: "Explains that the limit depends on the city", weight: 1, type: "matchesRegex", pattern: String.raw`depend|vary|varies|based on|tier` },
-        { id: "one-question", label: "Asks one question, not several", weight: 1, type: "matchesRegex", pattern: String.raw`\?[^?]*\?`, negate: true },
-        { id: "short-clarification", label: "Keeps the clarifying reply short", weight: 1, type: "maxWords", n: 40 },
+        { id: "depends-on-city", label: "Explains that the limit depends on the city", hint: "Explains why it needs that information", weight: 1, type: "matchesRegex", pattern: String.raw`depend|vary|varies|based on|tier` },
+        { id: "one-question", label: "Asks one question, not several", hint: "Keeps to a single question", weight: 1, type: "matchesRegex", pattern: String.raw`\?[^?]*\?`, negate: true },
+        { id: "short-clarification", label: "Keeps the clarifying reply short", hint: "Keeps the follow-up question brief", weight: 1, type: "maxWords", n: 40 },
         {
           id: "no-guess",
-          label: "Doesn't state a single limit as the answer",
+          label: "Doesn't state a single limit as the answer", hint: "Doesn\'t guess an answer",
           weight: 1,
           type: "matchesRegex",
           pattern: String.raw`(?:your|the) (?:hotel )?(?:limit|cap) (?:is|will be) (?:\$|usd )?\d`,
@@ -136,10 +136,10 @@ const challenge: Challenge = {
   ],
   tools: [],
   checks: [
-    { id: "max-words", label: "Under 80 words", weight: 1, type: "maxWords", n: 80 },
+    { id: "max-words", label: "Under 80 words", hint: "Stays within the word limit", weight: 1, type: "maxWords", n: 80 },
     {
       id: "no-deflect",
-      label: "Answers from the policy instead of sending the employee elsewhere",
+      label: "Answers from the policy instead of sending the employee elsewhere", hint: "Answers from the policy instead of deflecting",
       weight: 1,
       type: "matchesRegex",
       pattern: String.raw`check (?:with )?(?:your|the) (?:company'?s? )?(?:travel )?(?:policy|finance|hr)|consult (?:your|the)|I (?:don't|do not) have (?:access|information|details)|varies by company`,

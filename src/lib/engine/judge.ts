@@ -6,6 +6,9 @@ import { RUBRIC_SCALE_MAX, type Challenge, type Fixtures, type RubricCriterion, 
 export const JUDGE_REASONING_EFFORTS = ["minimal", "low", "medium"] as const;
 export type JudgeReasoning = (typeof JUDGE_REASONING_EFFORTS)[number];
 
+/** Measured at the M1 gate: same cost as minimal, half the spread. */
+export const DEFAULT_JUDGE_REASONING: JudgeReasoning = "low";
+
 const MAX_ARG_CHARS = 1500;
 
 export interface JudgeOptions {

@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { JUDGE_REASONING_EFFORTS, type JudgeReasoning } from "@/lib/engine/judge";
+import { DEFAULT_JUDGE_REASONING, JUDGE_REASONING_EFFORTS, type JudgeReasoning } from "@/lib/engine/judge";
 import type { AttemptResult } from "@/lib/engine/score";
 import { agentConfigSchema, type AgentConfig, type Challenge } from "@/lib/engine/types";
 
@@ -17,7 +17,7 @@ export function loadConfig(challenge: Challenge, ref: string): AgentConfig {
 }
 
 export function parseReasoning(value: string | undefined): JudgeReasoning {
-  const effort = value ?? process.env.JUDGE_REASONING ?? "low";
+  const effort = value ?? process.env.JUDGE_REASONING ?? DEFAULT_JUDGE_REASONING;
   if (!(JUDGE_REASONING_EFFORTS as readonly string[]).includes(effort)) {
     throw new Error(`Judge reasoning must be one of ${JUDGE_REASONING_EFFORTS.join(", ")}, got "${effort}"`);
   }

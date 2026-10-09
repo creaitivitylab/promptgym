@@ -131,8 +131,8 @@ describe("evaluateChecks + passFraction", () => {
     const t = T("x", [ok(1, "get_order", {})]);
     const results = evaluateChecks(
       [
-        { id: "a", label: "A", weight: 3, type: "toolCalled", tool: "get_order" },
-        { id: "b", label: "B", weight: 1, type: "toolCalled", tool: "escalate" },
+        { id: "a", label: "A", hint: "hint a", weight: 3, type: "toolCalled", tool: "get_order" },
+        { id: "b", label: "B", hint: "hint b", weight: 1, type: "toolCalled", tool: "escalate" },
       ],
       t,
     );

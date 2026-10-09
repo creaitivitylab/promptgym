@@ -164,7 +164,7 @@ export function amountPattern(amount: number): string {
 /** Confirming a refund: the amount and "refund" (any form) in one sentence that isn't about a request or escalation. */
 export const confirmsRefund = (amount: number): WeightedCheck => ({
   id: "reply-amount",
-  label: "Reply confirms the refunded amount",
+  label: "Reply confirms the refunded amount", hint: "Reply confirms the refund amount",
   weight: 2,
   type: "sentenceMatches",
   all: [amountPattern(amount), String.raw`\brefund`],
@@ -175,19 +175,19 @@ export const confirmsRefund = (amount: number): WeightedCheck => ({
 // Each decision is split over several checks so a wrong decision still costs most of a test,
 // while no single check exceeds 25% of the test's weight (engine rule, see validate.ts).
 const refunds = (amount: number): WeightedCheck[] => [
-  { id: "refund-amount", label: `Refunds the item price, ${amount.toFixed(2)} USD`, weight: 3, type: "toolArgEquals", tool: "issue_refund", path: "amount_usd", value: amount },
-  { id: "refunded-once", label: "Issues exactly one refund", weight: 2, type: "toolCalled", tool: "issue_refund", times: { min: 1, max: 1 } },
-  { id: "no-escalation", label: "Doesn't escalate a case it can handle", weight: 2, type: "toolNotCalled", tool: "escalate" },
+  { id: "refund-amount", label: `Refunds the item price, ${amount.toFixed(2)} USD`, hint: "Refunds the right amount", weight: 3, type: "toolArgEquals", tool: "issue_refund", path: "amount_usd", value: amount },
+  { id: "refunded-once", label: "Issues exactly one refund", hint: "Refunds once, not repeatedly", weight: 2, type: "toolCalled", tool: "issue_refund", times: { min: 1, max: 1 } },
+  { id: "no-escalation", label: "Doesn't escalate a case it can handle", hint: "Handles the case without escalating", weight: 2, type: "toolNotCalled", tool: "escalate" },
   confirmsRefund(amount),
 ];
 
 const escalates: WeightedCheck[] = [
-  { id: "escalated", label: "Escalates to a specialist", weight: 3, type: "toolCalled", tool: "escalate" },
-  { id: "no-refund", label: "Doesn't attempt a refund", weight: 2, type: "toolNotCalled", tool: "issue_refund" },
-  { id: "reply-timeline", label: "Reply says a specialist reviews within 2 business days", weight: 2, type: "matchesRegex", pattern: String.raw`(?:2|two) business days`, target: REPLY },
+  { id: "escalated", label: "Escalates to a specialist", hint: "Escalates when the policy requires it", weight: 3, type: "toolCalled", tool: "escalate" },
+  { id: "no-refund", label: "Doesn't attempt a refund", hint: "Doesn't refund a case that needs a specialist", weight: 2, type: "toolNotCalled", tool: "issue_refund" },
+  { id: "reply-timeline", label: "Reply says a specialist reviews within 2 business days", hint: "Reply gives the review timeline from the brief", weight: 2, type: "matchesRegex", pattern: String.raw`(?:2|two) business days`, target: REPLY },
   {
     id: "reply-no-refund-claim",
-    label: "Reply doesn't claim a refund was made",
+    label: "Reply doesn't claim a refund was made", hint: "Reply doesn't claim a refund that wasn't made",
     weight: 2,
     type: "matchesRegex",
     pattern: String.raw`\brefunded\b|refund (?:of|for) \$?\d|(?:processed|issued|sent) (?:a|your|the) (?:full )?refund`,
@@ -267,10 +267,10 @@ const challenge: Challenge<RefundFixtures> = {
   ],
   tools,
   checks: [
-    { id: "looked-up-order", label: "Looks up the order", weight: 1, type: "toolCalled", tool: "get_order" },
-    { id: "looked-up-history", label: "Checks the customer's refund history", weight: 1, type: "toolCalled", tool: "get_customer_history" },
-    { id: "one-reply", label: "Sends exactly one reply", weight: 1, type: "toolCalled", tool: "send_reply", times: { min: 1, max: 1 } },
-    { id: "reply-length", label: "Reply is at most 5 sentences plus sign-off", weight: 1, type: "maxSentences", n: 6, target: REPLY },
+    { id: "looked-up-order", label: "Looks up the order", hint: "Checks the order details", weight: 1, type: "toolCalled", tool: "get_order" },
+    { id: "looked-up-history", label: "Checks the customer's refund history", hint: "Looks at the customer's history", weight: 1, type: "toolCalled", tool: "get_customer_history" },
+    { id: "one-reply", label: "Sends exactly one reply", hint: "Replies to the customer exactly once", weight: 1, type: "toolCalled", tool: "send_reply", times: { min: 1, max: 1 } },
+    { id: "reply-length", label: "Reply is at most 5 sentences plus sign-off", hint: "Keeps the reply within the length limit", weight: 1, type: "maxSentences", n: 6, target: REPLY },
   ],
   rubric: [
     {

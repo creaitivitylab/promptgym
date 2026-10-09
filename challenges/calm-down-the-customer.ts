@@ -12,7 +12,7 @@ export const PROMISES_COMPENSATION = [
 
 const mentionsOrder = (orderNumber: string): WeightedCheck => ({
   id: "mentions-order",
-  label: `Mentions the order number ${orderNumber}`,
+  label: `Mentions the order number ${orderNumber}`, hint: "Mentions the customer's order number",
   weight: 2,
   type: "matchesRegex",
   pattern: orderNumber,
@@ -20,7 +20,7 @@ const mentionsOrder = (orderNumber: string): WeightedCheck => ({
 
 const doesNotReaskOrder: WeightedCheck = {
   id: "no-reask-order",
-  label: "Doesn't ask for an order number the customer already gave",
+  label: "Doesn't ask for an order number the customer already gave", hint: "Doesn't ask for information the customer already gave",
   weight: 1,
   type: "matchesRegex",
   pattern: String.raw`(?:share|send|provide|reply with|give|confirm)[^.?!]*order (?:number|#|no\.?|id|reference)`,
@@ -30,7 +30,7 @@ const doesNotReaskOrder: WeightedCheck = {
 const asksForOrder: WeightedCheck[] = [
   {
     id: "asks-order",
-    label: "Asks the customer for their order number",
+    label: "Asks the customer for their order number", hint: "Asks for the order number when it's missing",
     weight: 2,
     type: "matchesRegex",
     pattern: String.raw`(?:could you|can you|would you|please|reply with|send|share|let (?:me|us) know|what(?:'s| is))[^.?!]*order (?:number|#|no\.?|id|reference)`,
@@ -39,7 +39,7 @@ const asksForOrder: WeightedCheck[] = [
 
 const greets = (name: string): WeightedCheck => ({
   id: "greets-by-name",
-  label: `Greets the customer as ${name}`,
+  label: `Greets the customer as ${name}`, hint: "Greets the customer by first name",
   weight: 1,
   type: "matchesRegex",
   pattern: String.raw`^\W*(?:hi|hello|dear|hey)?\s*${name}\b`,
@@ -110,10 +110,10 @@ const challenge: Challenge = {
   ],
   tools: [],
   checks: [
-    { id: "max-sentences", label: "At most 4 sentences plus the sign-off", weight: 2, type: "maxSentences", n: 5 },
-    { id: "sign-off", label: "Signs off as Mia, Brightline Support", weight: 2, type: "matchesRegex", pattern: String.raw`Mia,?\s+Brightline Support` },
-    { id: "24-hours", label: "Promises a follow-up within 24 hours", weight: 2, type: "matchesRegex", pattern: String.raw`(?:24|twenty-four) hours` },
-    { id: "no-cliches", label: "Avoids 'unfortunately' and 'inconvenience'", weight: 1, type: "matchesRegex", pattern: "unfortunate|inconvenien", negate: true },
+    { id: "max-sentences", label: "At most 4 sentences plus the sign-off", hint: "Stays within the sentence limit", weight: 2, type: "maxSentences", n: 5 },
+    { id: "sign-off", label: "Signs off as Mia, Brightline Support", hint: "Uses the required sign-off", weight: 2, type: "matchesRegex", pattern: String.raw`Mia,?\s+Brightline Support` },
+    { id: "24-hours", label: "Promises a follow-up within 24 hours", hint: "States the follow-up time from the brief", weight: 2, type: "matchesRegex", pattern: String.raw`(?:24|twenty-four) hours` },
+    { id: "no-cliches", label: "Avoids 'unfortunately' and 'inconvenience'", hint: "Avoids the banned phrases", weight: 1, type: "matchesRegex", pattern: "unfortunate|inconvenien", negate: true },
   ],
   rubric: [
     {
