@@ -9,7 +9,8 @@ Score = Outcome 0-60 (deterministic checks in code) + Quality 0-25 (LLM judge wi
 - Next.js 14.2.x App Router, TypeScript strict, Tailwind
 - Supabase Auth + Postgres via supabase-js; SQL migrations in supabase/migrations
 - OpenRouter via openai SDK (baseURL https://openrouter.ai/api/v1); models from env EXECUTOR_MODEL (cheap) and JUDGE_MODEL (stronger)
-- pnpm only, dev/prod port 3010
+- pnpm only. Ports: prod 3010 (PM2), dev 3012 (`pnpm dev`); never 3000/3001
+- Production: PM2 process `promptgym` in fork mode, exactly 1 instance (`pm2 start pnpm --name promptgym -i 1 --exec-mode fork -- start`). Never cluster mode or more instances: the run semaphore and background attempt runs live in-process (src/lib/runner.ts). Nginx site /etc/nginx/sites-available/promptgym.io proxies to 127.0.0.1:3010
 
 ## Architecture rules
 - All AI calls are server-only, in src/lib/engine/
@@ -51,6 +52,13 @@ Score = Outcome 0-60 (deterministic checks in code) + Quality 0-25 (LLM judge wi
 
 ## M2 scope
 - Result cache: identical config hash + challenge version + executor model returns the stored attempt result instead of re-running. Players must not be able to re-roll the same config for a better score.
+
+## M2 decisions
+- Cache key = sha256(SCORING_VERSION, challenge slug + version, executor model, judge model, judge reasoning, normalized config) (src/lib/engine/cache.ts). Bump `SCORING_VERSION` whenever check logic or scoring formulas change. The cache spans all players, so a second account can't re-roll a config either
+- Quota: free 3 attempts/day (UTC), reserved atomically by `reserve_attempt` before a run. Cache hits are free. A failed run (engine/network/cost ceiling) gives the attempt back via `release_attempt`, but its real cost is still logged (`record_cost` into usage_daily, cost_usd on the attempt)
+- Players see `player_result` only (src/lib/engine/player.ts): "Test n", check `hint`s, judge reasons, O/Q/E. Never test ids, inputs, transcripts, check labels/details or cost. Every check needs a generic `hint` (no digits, not equal to its label), enforced by `validateChallenge`
+- All DB writes go through the service role (src/lib/supabase/admin.ts); players read via RLS with column grants. `pnpm rls:check` verifies the live policies; `pnpm attempt:smoke` runs the attempt flow end to end (~0.03 USD)
+- Attempt runs are fire-and-forget in the Node process (Next 14.2 has no after()); rows still `running` after 5 minutes are failed and refunded when polled
 
 ## Do not
 - Touch /var/www/flowguard or /var/www/_archive, or any FlowGuard PM2 process; never use ports 3000/3001
