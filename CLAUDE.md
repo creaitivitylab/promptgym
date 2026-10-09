@@ -10,7 +10,7 @@ Score = Outcome 0-60 (deterministic checks in code) + Quality 0-25 (LLM judge wi
 - Supabase Auth + Postgres via supabase-js; SQL migrations in supabase/migrations
 - OpenRouter via openai SDK (baseURL https://openrouter.ai/api/v1); models from env EXECUTOR_MODEL (cheap) and JUDGE_MODEL (stronger)
 - pnpm only. Ports: prod 3010 (PM2), dev 3012 (`pnpm dev`); never 3000/3001
-- Production: PM2 process `promptgym` in fork mode, exactly 1 instance (`pm2 start pnpm --name promptgym -i 1 --exec-mode fork -- start`). Never cluster mode or more instances: the run semaphore and background attempt runs live in-process (src/lib/runner.ts). Nginx site /etc/nginx/sites-available/promptgym.io proxies to 127.0.0.1:3010
+- Production: PM2 process `promptgym` in fork mode, exactly 1 instance (`pm2 start pnpm --name promptgym --cwd /var/www/promptgym -- start`, then `pm2 save`). Don't pass `-i`: it switches PM2 to cluster mode. Never cluster mode or more instances: the run semaphore and background attempt runs live in-process (src/lib/runner.ts). Nginx site /etc/nginx/sites-available/promptgym.io proxies to 127.0.0.1:3010
 
 ## Architecture rules
 - All AI calls are server-only, in src/lib/engine/
