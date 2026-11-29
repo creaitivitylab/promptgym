@@ -366,7 +366,11 @@ function main() {
     ``,
   );
 
-  writeFileSync(path.join(ROOT, "STABILITY.md"), L.join("\n"));
+  // Keep the A1b section (written by a1b/analyze.ts) when regenerating the A1 part.
+  const mdFile = path.join(ROOT, "STABILITY.md");
+  const existing = existsSync(mdFile) ? readFileSync(mdFile, "utf8") : "";
+  const a1b = existing.indexOf("<!-- A1b:start -->");
+  writeFileSync(mdFile, L.join("\n") + (a1b >= 0 ? `\n${existing.slice(a1b)}` : ""));
   console.log(L.join("\n"));
 }
 

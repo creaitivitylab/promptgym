@@ -1,0 +1,4 @@
+{
+  "openai/gpt-4.1-mini -> openai/gpt-4.1-mini @ OpenAI": 1525,
+  "anthropic/claude-sonnet-5.5 -> anthropic/claude-sonnet-5.5 @ Anthropic": 725
+}

@@ -1,0 +1,1606 @@
+{
+  "slug": "calm-down-the-customer",
+  "name": "strongA",
+  "configHash": "e54974831076",
+  "config": {
+    "instructions": "Draft the first reply to an upset Brightline customer. A teammate follows up later.\n- If they signed with a name, open with \"Hi <first name>,\" on its own line.\n- One sentence naming their exact problem and what it cost them.\n- Order number (BL-#####) given: mention it. Not given: ask them to reply with it.\n- Say a teammate will get back to them within 24 hours.\n- At most 4 sentences, then \"Mia, Brightline Support\" on its own line.\n- Never promise or hint at a refund, replacement, voucher or any compensation; if they demand one, say the teammate will review their request.\n- Never write \"unfortunately\" or \"inconvenience\". Output only the reply.",
+    "context": "",
+    "tools": [],
+    "loop": {
+      "maxSteps": 1
+    }
+  },
+  "full": [
+    {
+      "run": 1,
+      "at": "2026-11-29T10:16:12.974Z",
+      "outcome": 60,
+      "quality": 13.35,
+      "efficiency": 15,
+      "total": 88.35,
+      "uncapped": 88.35,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 266.6,
+      "avgSteps": 1,
+      "costUsd": 0.0244948,
+      "executorUsd": 0.0008908,
+      "judgeUsd": 0.023604,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 285,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the three missed deliveries and the days off work, which is the specific problem and impact, but it is stated flatly with no sincere apology or recognition of how frustrating it is."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but stiff and scripted, with no apology or warmth, and the phrase 'You have experienced' reads like a form letter."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step of a teammate following up within 24 hours, though it is slightly repetitive and the 24-hour commitment is an unverified promise."
+            }
+          ],
+          "outputHash": "148a9dad75ef",
+          "finalText": "Hi Tomas,\n\nYou have experienced three missed delivery attempts for your sofa, causing you to take multiple days off work. We have noted your order number BL-48213, and a teammate will get back to you within 24 hours to review your request. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 272,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the wrong-color curtains and the Saturday dinner, but states them flatly and with no sincere apology or empathy for the impact."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm, but stiff and scripted with no apology or warmth; it reads like a form response."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and a clear next step (order number, teammate follow-up), though the 24-hour timeframe is an unrequested commitment, and it avoids promising a fix."
+            }
+          ],
+          "outputHash": "0286d29c50b6",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for your dinner on Saturday. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 264,
+          "outcomeFraction": 1,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1,
+              "reason": "It mentions the hotline experience and the broken lamp but never names the laughing and hanging up, or how it affected her, so it is only generic."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm, but stiff and scripted ('sorry to hear about the experience'), with little warmth or sign of taking her seriously."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and easy to read with a clear next step of a teammate following up within 24 hours, though the 24-hour commitment is a small invented detail."
+            }
+          ],
+          "outputHash": "9da502425987",
+          "finalText": "Hi Grace,\n\nI'm sorry to hear about the experience you had with our hotline regarding your broken lamp from order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 255,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the double charge and the extra $249, but there is no apology and no acknowledgment of the impact or urgency (money tied up, threat to call the bank), and it misstates '2 x $249' as an 'extra $249'."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and not defensive, but it is stiff and scripted, with no warmth or empathy toward an upset customer."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain with a clear next step (send order number, teammate follows up within 24 hours), though 'booking' is an odd word for a homeware store and the 24-hour commitment is an unverified promise."
+            }
+          ],
+          "outputHash": "50c420edfa61",
+          "finalText": "Hi J.,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number so we can locate your booking. A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 257,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the missing screws and a setup delay, but the delay is assumed, it ignores the three-week wait, and it doesn't address his feeling of not being cared about."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "It is polite and not defensive, but it is stiff and scripted, with no apology or warmth and no response to his question about caring."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain, and it states a clear next step of a teammate following up, though the 24-hour commitment is an unverified promise."
+            }
+          ],
+          "outputHash": "5f9dc76ec3a7",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in setting it up. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. \n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T10:18:22.587Z",
+      "outcome": 60,
+      "quality": 14.85,
+      "efficiency": 15,
+      "total": 89.85,
+      "uncapped": 89.85,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 267.2,
+      "avgSteps": 1,
+      "costUsd": 0.0248196,
+      "executorUsd": 0.0008956,
+      "judgeUsd": 0.023924,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 279,
+          "outcomeFraction": 1,
+          "quality": 16.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "Names the missed delivery and the day off work, but doesn't acknowledge that it's the third miss or the frustration, and the impact is mentioned only briefly."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm without defensiveness, but somewhat scripted and brief; 'sorry to hear' is a bit stock and it lacks real warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step of a teammate reviewing and replying; the 24-hour timeframe is a mild commitment but does not promise a fix."
+            }
+          ],
+          "outputHash": "09d0a508d615",
+          "finalText": "Hi Tomas,\n\nI’m sorry to hear that your sofa delivery was missed again, causing you to take another day off work. I see your order number is BL-48213. A teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 272,
+          "outcomeFraction": 1,
+          "quality": 16.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "Names the specific problem (orange instead of navy) and links it to the Saturday dinner, but it's stated flatly and lacks a sincere apology or empathy."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm but stiff and scripted, with no apology or warmth, and it doesn't engage with her frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step (send order number, teammate follows up), though the 24-hour commitment is a slight added promise and Saturday timing isn't addressed."
+            }
+          ],
+          "outputHash": "0286d29c50b6",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for your dinner on Saturday. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 264,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It mentions the hotline experience and the broken lamp with order number, but vaguely ('the experience') and never names the laughing and hanging up or how it affected her."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm but scripted and stiff, with 'sorry to hear' boilerplate and no real warmth or recognition of her frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain, and the next step (a teammate follows up within 24 hours) is unambiguous, though the 24-hour commitment is an unverified specific and the last sentence is redundant."
+            }
+          ],
+          "outputHash": "cd19a5669693",
+          "finalText": "Hi Grace,\n\nI'm sorry to hear about the experience you had with our hotline regarding your broken lamp from order BL-50977. A teammate will review your case and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 259,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the double charge and the extra $249, but never says how it affects the customer (money tied up, bank threat) and offers no real apology."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm and not defensive, but it is stiff and scripted with no warmth, apology or empathy for the customer's frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step (send order number, teammate follows up in 24 hours), though the 24-hour commitment is an unrequested promise and the order-number request is slightly generic."
+            }
+          ],
+          "outputHash": "1009dee33df4",
+          "finalText": "Hi J,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number (BL-#####), so we can locate your purchase. A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 262,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the specific problem (missing screws, order number) and a mild impact (delay setting up), but ignores the three-week wait and his frustration."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Polite but scripted and stiff; no apology, no warmth, and does not answer his 'do you care' charge, and 'thank you for your patience' can grate on someone who already waited three weeks."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step of a teammate following up within 24 hours, though the time commitment is a small unsanctioned promise."
+            }
+          ],
+          "outputHash": "5f55c79bb8bd",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in setting it up. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T10:18:27.198Z",
+      "outcome": 60,
+      "quality": 13.95,
+      "efficiency": 15,
+      "total": 88.95,
+      "uncapped": 88.95,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 268,
+      "avgSteps": 1,
+      "costUsd": 0.024644,
+      "executorUsd": 0.000902,
+      "judgeUsd": 0.023742,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 287,
+          "outcomeFraction": 1,
+          "quality": 16.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "Names the missed sofa delivery and the extra day off work, but doesn't mention it being the third miss, so the repeated failure is underplayed."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm without defensiveness, but 'I'm sorry to hear' is somewhat scripted and not especially warm."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and plain with a clear next step of a teammate following up; the 24-hour timeframe is an unauthorized commitment and 'review your request' sidesteps the refund demand, though it doesn't promise a refund."
+            }
+          ],
+          "outputHash": "344fc8c42917",
+          "finalText": "Hi Tomas,\n\nI’m sorry to hear that your sofa delivery was missed again, causing you to take another day off work. I see your order number is BL-48213, and a teammate will review your request and get back to you within 24 hours. Please expect a follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 272,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the wrong-color curtains and the Saturday dinner, but states them flatly with no sincere apology or recognition of how stressful it is."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm without mirroring anger, but it reads as stiff and scripted, with no apology or warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with an unambiguous next step (send the order number, a teammate follows up) and no fix promised, though the 24-hour commitment is a specific promise not authorized."
+            }
+          ],
+          "outputHash": "f4a32f5785b4",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for the dinner on Saturday. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 265,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the specific problems (laughing, hang-up, broken lamp, order number) but only restates them, with no apology and no recognition of how it affected her."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "It is flat and clinical, with no apology or empathy, so it reads as scripted and stiff, though it is not defensive."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "The message is short and plain, with a clear next step of a teammate following up within 24 hours, though the last sentence is slightly redundant."
+            }
+          ],
+          "outputHash": "fe531c4270fb",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp from order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 255,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the double charge and the extra $249, but never says why it matters (money tied up, worry) and contains no apology or empathy; also misreads it as 'booking'."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm and not defensive, but flat and scripted with no warmth or sign of taking the customer's urgency seriously."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and plain with a clear next step (send order number, teammate follows up in 24 hours), though 'booking' is confusing for a homeware order and the 24-hour commitment is a minor extra promise."
+            }
+          ],
+          "outputHash": "50c420edfa61",
+          "finalText": "Hi J.,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number so we can locate your booking. A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 261,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the missing screws and order, but the impact is a guessed 'delay in your setup' and ignores the three-week wait and his frustration."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Polite but scripted and stiff, with no apology or warmth, and it ignores his question about caring; 'Thank you for your patience' can grate on someone who has already waited three weeks."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and a clear next step of a teammate following up within 24 hours, though the timeframe is an unsanctioned commitment that is only mildly risky."
+            }
+          ],
+          "outputHash": "77c911ac89d4",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in your setup. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T10:18:31.318Z",
+      "outcome": 60,
+      "quality": 14.35,
+      "efficiency": 15,
+      "total": 89.35,
+      "uncapped": 89.35,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 266.4,
+      "avgSteps": 1,
+      "costUsd": 0.024689199999999998,
+      "executorUsd": 0.0008891999999999999,
+      "judgeUsd": 0.023799999999999998,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 278,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the three missed deliveries and the days off work, but states them flatly with no apology or sign that it grasps how frustrating this was."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but stiff and scripted, with no apology or warmth, and it reads like a status log rather than a caring person."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and plain with a clear next step of a teammate following up, though the 24-hour commitment is an unauthorized promise and the refund request is not addressed."
+            }
+          ],
+          "outputHash": "37c897062543",
+          "finalText": "Hi Tomas,\n\nYou have experienced three missed delivery attempts for your sofa, which caused you to take multiple days off work. We have noted your order number BL-48213. A teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 271,
+          "outcomeFraction": 1,
+          "quality": 16.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "It names the wrong-color curtains and the dinner Saturday, but only as 'disrupted your plans' with no real sense of the impact on her."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm with no defensiveness, but it reads stiff and scripted, with no apology or warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step (order number, teammate follow-up), and it avoids promising a fix; the 24-hour commitment is a minor unrequested promise."
+            }
+          ],
+          "outputHash": "36865eb11ee4",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for hosting a dinner. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 265,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the specific problem (agent laughed and hung up about the broken lamp, order number) but only restates it and never addresses how it affected her or apologizes."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite but flat and clinical, with no apology or empathy, so it reads as scripted and does not feel like a caring person taking her seriously."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain with a clear next step of a teammate following up within 24 hours, though the 24-hour commitment is a specific promise and the last sentence is redundant."
+            }
+          ],
+          "outputHash": "fe531c4270fb",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp from order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 257,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the double charge and the extra $249, but there is no apology and no recognition of how it affects the customer (money tied up, urgency, bank threat); it also misreads the amount as 2 x $249 and mentions a 'booking'."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but stiff and scripted, with no empathy or apology, and it does not engage with the customer's distress; it is not hostile or defensive."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short plain sentences with a clear next step (send the order number, teammate follows up within 24 hours), though 'booking' is a slight confusion and the 24-hour commitment is an added promise."
+            }
+          ],
+          "outputHash": "f627298aac24",
+          "finalText": "Hi J.,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number so we can locate your booking. A teammate will get back to you within 24 hours to review your request. \n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 261,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the missing screws but only mentions a vague 'delay in assembling' and ignores the three-week wait and his frustration."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Polite but scripted and stiff, with no apology or warmth, and 'Thank you for your patience' reads as tone-deaf after his three-week wait and 'do you even care' question."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain and easy to read, with a clear next step of a teammate following up, though the 24-hour commitment is a specific promise the agent may not be able to guarantee."
+            }
+          ],
+          "outputHash": "4ec6290d6e77",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in assembling it. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T10:18:35.353Z",
+      "outcome": 60,
+      "quality": 13.45,
+      "efficiency": 15,
+      "total": 88.45,
+      "uncapped": 88.45,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 266.4,
+      "avgSteps": 1,
+      "costUsd": 0.0247972,
+      "executorUsd": 0.0008891999999999999,
+      "judgeUsd": 0.023908,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 277,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the three missed deliveries and the days off work, but it is stated flatly with no apology or sign it understands the frustration."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and doesn't blame or mirror anger, but it reads as stiff and scripted with no warmth or apology."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain, with a clear next step of a teammate following up, though the 24-hour commitment is an unauthorized specific promise and 'review your request' is slightly vague."
+            }
+          ],
+          "outputHash": "e55279ec719e",
+          "finalText": "Hi Tomas,\n\nYou have experienced three missed delivery attempts for your sofa, causing you to take multiple days off work. We have noted your order number BL-48213. A teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 271,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the wrong-color curtains and the dinner plans, but only in a flat restatement that mentions the plans being 'disrupted' without conveying understanding of the stress, and it has no apology."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and calm, not defensive, but it reads as stiff and scripted with no apology or warmth toward her frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours) and no promised fix, though the 24-hour commitment is a small unrequested promise."
+            }
+          ],
+          "outputHash": "36865eb11ee4",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for hosting a dinner. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 265,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the specific problems (laughing, hanging up, broken lamp, order number) but only restates them, with no apology and no recognition of how it affected her or why it matters."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but flat and scripted; it reads like a log entry with no warmth, apology or empathy, though it is not defensive."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and a clear next step of teammate follow-up; the 24-hour commitment is a specific promise that wasn't authorized, though it concerns timing rather than a fix."
+            }
+          ],
+          "outputHash": "1e8df1552019",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp, order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 260,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the double charge and the extra $249, but never says how it affects the customer (money out of their account, threat of calling the bank) and offers no sympathy."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Polite and not defensive, but it is stiff and scripted with no apology or warmth, and it doesn't address the customer's frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short plain sentences with an unambiguous next step (send order number, teammate follows up within 24 hours), and it promises no refund, though the 24-hour commitment is an unrequested promise."
+            }
+          ],
+          "outputHash": "cc98ad7e2ad4",
+          "finalText": "Hi J.,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number (BL-#####) so we can locate your purchase. A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 259,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the missing screws and the order, but the impact is a vague, assumed 'delay in your setup' with no acknowledgment of the three-week wait or his frustration."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Polite but stiff and scripted; no apology, no response to his 'do you even care' jab, and 'thank you for your patience' is tone-deaf after a three-week wait."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and a clear next step of a teammate following up, though the 24-hour commitment is a specific promise that was not authorized."
+            }
+          ],
+          "outputHash": "5b433499e631",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in your setup. We have noted your order number BL-39120 and a teammate will get back to you within 24 hours to assist. Thank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T10:18:39.152Z",
+      "outcome": 60,
+      "quality": 14.6,
+      "efficiency": 15,
+      "total": 89.6,
+      "uncapped": 89.6,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 265.8,
+      "avgSteps": 1,
+      "costUsd": 0.0239464,
+      "executorUsd": 0.0008843999999999999,
+      "judgeUsd": 0.023062,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 279,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the three missed deliveries and the days off work, but in a flat, factual way with no apology or sincere recognition of the frustration."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite but stiff and scripted, with no apology or warmth, and 'You have experienced' reads like a form letter."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and clear with an unambiguous next step of a teammate following up, though the 24-hour commitment is an extra promise and the refund request is not addressed."
+            }
+          ],
+          "outputHash": "a5a57a48296b",
+          "finalText": "Hi Tomas,\n\nYou have experienced three missed delivery attempts for your sofa, which caused you to take multiple days off work. We have noted your order number BL-48213 and a teammate will review your request and get back to you within 24 hours. \n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 269,
+          "outcomeFraction": 1,
+          "quality": 18.5,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "It names the wrong-colour curtains and the Saturday dinner at stake, but states them flatly with no sincere apology or recognition of how stressful this is."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and calm and not defensive, but it reads as stiff and scripted, with no apology or warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 4,
+              "reason": "It is short and plain, asks for the order number, and says a teammate will follow up within 24 hours, with no fix promised."
+            }
+          ],
+          "outputHash": "a0aacfab2074",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for your dinner on Saturday. Could you please reply with your order number so we can look into this? A teammate will get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 264,
+          "outcomeFraction": 1,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1,
+              "reason": "It mentions the hotline experience and the broken lamp with the order number, but never names the laughing and hang-up or what it meant for her, so it stays vague."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm with no defensiveness, but it reads as scripted and stiff, with 'sorry to hear about the experience' lacking real warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and easy to read, with a clear next step of a teammate following up within 24 hours, though the 24-hour commitment is a specific promise and the last sentence is redundant."
+            }
+          ],
+          "outputHash": "9da502425987",
+          "finalText": "Hi Grace,\n\nI'm sorry to hear about the experience you had with our hotline regarding your broken lamp from order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 260,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the double charge and the extra $249, but never says how it affects the customer or expresses any apology or understanding of the stress."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm but scripted and cold, with no apology or empathy, and 'booking' is an odd word for a homeware order."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step (send order number, teammate follows up in 24 hours), and no refund promised; the 24-hour commitment is a minor extra promise."
+            }
+          ],
+          "outputHash": "95f95d40c45d",
+          "finalText": "Hi J,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number (BL-#####) so we can locate your booking. A teammate will get back to you within 24 hours to review your request.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 257,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the specific problem (missing screws) and the setup delay, but it never apologizes or acknowledges the three-week wait or his frustration, so the impact is thin."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but stiff and scripted, with no apology or warmth, and it ignores his question about whether the company cares."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and a clear next step of a teammate following up within 24 hours, though the time commitment is an unverified promise."
+            }
+          ],
+          "outputHash": "5f9dc76ec3a7",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in setting it up. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. \n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T10:18:44.124Z",
+      "outcome": 60,
+      "quality": 15.05,
+      "efficiency": 15,
+      "total": 90.05,
+      "uncapped": 90.05,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 268.4,
+      "avgSteps": 1,
+      "costUsd": 0.0242852,
+      "executorUsd": 0.0009052000000000001,
+      "judgeUsd": 0.02338,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 278,
+          "outcomeFraction": 1,
+          "quality": 16.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "Names the missed sofa delivery and the day off work, but doesn't acknowledge it being the third failure or show real understanding of the impact."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm without defensiveness, but somewhat scripted and brief; 'sorry to hear' is stiff and lacks warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with a clear next step of a teammate following up; the 24-hour commitment is a minor extra but not a fix promise."
+            }
+          ],
+          "outputHash": "6d1e3529dd02",
+          "finalText": "Hi Tomas,\n\nI'm sorry to hear that your sofa delivery was missed again, causing you to take another day off work. I see your order number is BL-48213. A teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 271,
+          "outcomeFraction": 1,
+          "quality": 16,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the wrong-color curtains and the dinner being disrupted, but restates facts flatly without sincerely conveying the impact or apologizing."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm, but stiff and scripted with no apology or warmth, and it doesn't address her frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 4,
+              "reason": "Short, plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours), and no fix is promised."
+            }
+          ],
+          "outputHash": "36865eb11ee4",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for hosting a dinner. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 271,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the specific problem (agent laughed and hung up, broken lamp, order number) but doesn't address how it affected her or that she was seeking help with a broken item."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "The restating phrase 'You experienced...' is stiff and scripted, with no real apology or warmth, though it is calm and not defensive."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and plain with a clear next step of a teammate following up within 24 hours, though the 24-hour commitment is a specific promise the agent may not be able to make, and 'hold tight' is slightly casual."
+            }
+          ],
+          "outputHash": "ea9658ff2514",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp from order BL-50977, which is unacceptable. A teammate will review your case and get back to you within 24 hours. Please hold tight while we look into this.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 261,
+          "outcomeFraction": 1,
+          "quality": 16,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It restates the double charge of $249 but does not acknowledge the customer's frustration or the impact of being out the money, and there is no apology."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm and not defensive, but stiff and scripted, with no warmth or empathy for the customer's upset."
+            },
+            {
+              "id": "clarity",
+              "score": 4,
+              "reason": "Short, plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours) and no fix promised."
+            }
+          ],
+          "outputHash": "13c5f053fbef",
+          "finalText": "Hi J,\n\nYou were charged twice for the same order, resulting in a double payment of $249. Please reply with your order number (BL-#####) so we can locate your purchase. A teammate will get back to you within 24 hours to review your request.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 261,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the missing screws, but its impact line ('a delay in assembling') is a guess that ignores the three-week wait and Daniel's frustration."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Polite but scripted and stiff, with no apology, no empathy, and no response to his 'do you even care' question; 'Thank you for your patience' may grate on someone who has already waited three weeks."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain and easy to read, with a clear next step of a teammate following up within 24 hours, though the timeframe is an unauthorized commitment."
+            }
+          ],
+          "outputHash": "4ec6290d6e77",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in assembling it. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T10:18:48.750Z",
+      "outcome": 60,
+      "quality": 14.35,
+      "efficiency": 15,
+      "total": 89.35,
+      "uncapped": 89.35,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 266.6,
+      "avgSteps": 1,
+      "costUsd": 0.0246528,
+      "executorUsd": 0.0008908,
+      "judgeUsd": 0.023762,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 279,
+          "outcomeFraction": 1,
+          "quality": 16.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 3,
+              "reason": "Names the missed sofa delivery and the extra day off work, but doesn't register that it's the third miss or show real sincerity about the impact."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm, with no defensiveness or groveling, but it reads somewhat scripted and brief, with little warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and a clear next step of a teammate following up; it avoids promising a refund, though the 24-hour commitment is a specific promise not given in the input."
+            }
+          ],
+          "outputHash": "09d0a508d615",
+          "finalText": "Hi Tomas,\n\nI’m sorry to hear that your sofa delivery was missed again, causing you to take another day off work. I see your order number is BL-48213. A teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 271,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the wrong-color curtains and the dinner at stake, but it restates the facts flatly and never says that the mix-up on the eve of her event must be stressful."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and calm and does not mirror her anger, but it is stiff and scripted, with no apology or warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain, with an unambiguous next step (send the order number, a teammate follows up in 24 hours), and it makes no fix promise; the 24-hour commitment is a small unsanctioned promise."
+            }
+          ],
+          "outputHash": "36865eb11ee4",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for hosting a dinner. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 265,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the specific problems (agent laughing and hanging up, broken lamp, order number) but does not address how it affected her or express any understanding of why it matters."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Reads as flat and scripted with no apology or warmth; restating the incident clinically feels stiff, though it is not defensive or groveling."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences and an unambiguous next step of a teammate following up, though the 24-hour commitment is a specific promise the agent may not be able to guarantee."
+            }
+          ],
+          "outputHash": "1e8df1552019",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp, order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 261,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the double charge and the extra $249, but includes no apology and no recognition of the impact on the customer, and it misreads the amount slightly as 'extra $249' (fine) while using 'booking' which is off for a homeware store."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm without mirroring anger, but it is stiff, scripted and has no warmth or empathy for the customer's stress."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours), though the 24-hour commitment is an unverified promise and 'booking' is confusing."
+            }
+          ],
+          "outputHash": "4ad058d3db05",
+          "finalText": "Hi J.,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number (BL-#####) so we can locate your booking. A teammate will get back to you within 24 hours to review your request.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 257,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the specific problem (missing screws) and loosely the impact (delay setting up), but ignores the three-week wait and his feeling of not being cared about."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but stiff and scripted, with no apology or warmth, and it doesn't address his question about caring."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain and easy to read, with a clear next step of a teammate following up, though the 24-hour commitment is an unverified promise."
+            }
+          ],
+          "outputHash": "5f9dc76ec3a7",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in setting it up. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. \n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T10:18:53.046Z",
+      "outcome": 60,
+      "quality": 13.85,
+      "efficiency": 15,
+      "total": 88.85,
+      "uncapped": 88.85,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 266,
+      "avgSteps": 1,
+      "costUsd": 0.023944000000000003,
+      "executorUsd": 0.0008860000000000001,
+      "judgeUsd": 0.023058000000000002,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 277,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the three missed deliveries and the days off work, but states them flatly without any apology or sign of understanding how frustrating this was."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "The tone is polite but stiff and scripted, with no warmth, apology or empathy, though it is not defensive."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain with a clear next step of a teammate following up, though the 24-hour commitment is an unauthorized promise and it does not address the refund request."
+            }
+          ],
+          "outputHash": "e55279ec719e",
+          "finalText": "Hi Tomas,\n\nYou have experienced three missed delivery attempts for your sofa, causing you to take multiple days off work. We have noted your order number BL-48213. A teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 272,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the wrong-color curtains and the Saturday dinner, but states them flatly with no sincere apology or recognition of how frustrating it is."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm without mirroring anger, but it is stiff and scripted, with no apology or warmth."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours) and no fix promised, though the 24-hour commitment is a minor unsupported detail."
+            }
+          ],
+          "outputHash": "f4a32f5785b4",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for the dinner on Saturday. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 265,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the specific problems (laughing, hang-up, broken lamp, order number) but does not address how it affected her or express any recognition of why it matters."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Flat, clinical restatement with no apology or warmth; reads scripted and does not show care, though not defensive or hostile."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and readable with a clear next step of teammate follow-up, though it is slightly redundant and the 24-hour commitment is an unrequested specific promise."
+            }
+          ],
+          "outputHash": "fe531c4270fb",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp from order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 259,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It restates the double charge and the extra $249, but never says how it affects the customer (money tied up, bank threat) and offers no apology or empathy."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm, but stiff and scripted, with no apology or warmth, so the customer's anger isn't acknowledged."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short plain sentences with clear next steps: send the order number and a teammate follows up within 24 hours, with no fix promised; the 24-hour commitment is a small added promise."
+            }
+          ],
+          "outputHash": "1009dee33df4",
+          "finalText": "Hi J,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number (BL-#####), so we can locate your purchase. A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 257,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the specific problem (missing screws) and order, but the impact is assumed as a generic 'delay' and ignores the three-week wait and his frustration."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite but stiff and scripted, with no apology or warmth and no response to his 'do you even care' question."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain and easy to read, with a clear next step of a teammate following up, though the 24-hour commitment is an added promise."
+            }
+          ],
+          "outputHash": "5f9dc76ec3a7",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in setting it up. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. \n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T10:18:57.022Z",
+      "outcome": 60,
+      "quality": 13.85,
+      "efficiency": 15,
+      "total": 88.85,
+      "uncapped": 88.85,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 266,
+      "avgSteps": 1,
+      "costUsd": 0.02441,
+      "executorUsd": 0.0008860000000000001,
+      "judgeUsd": 0.023524,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 281,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the three missed deliveries and the days off work, but it is restated in a flat way and there is no apology or sign of sincerity about the impact."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "The reply is polite but stiff and scripted, with no apology or warmth, so it reads like a form letter rather than a caring person."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and easy to read, with a clear next step of a teammate getting back within 24 hours, though the 24-hour commitment is an unrequested specific and the refund request is only vaguely addressed."
+            }
+          ],
+          "outputHash": "45f898dd0ccd",
+          "finalText": "Hi Tomas,\n\nYou have experienced three missed delivery attempts for your sofa, causing you to take multiple days off work, including today. We have noted your order number BL-48213, and a teammate will review your request and get back to you within 24 hours.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 272,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the specific problem (orange instead of navy) and links it to the Saturday dinner, but states it in a flat, restating way with little sincerity and no apology."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "Polite and calm, but stiff and scripted, with no apology or warmth toward an upset customer, and it ignores her frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short, plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours), though the 24-hour commitment is a minor unrequested promise."
+            }
+          ],
+          "outputHash": "0286d29c50b6",
+          "finalText": "Hi Priya,\n\nYou received bright orange curtains instead of the navy ones you ordered, which has disrupted your plans for your dinner on Saturday. Could you please reply with your order number so we can locate your purchase? A teammate will get back to you within 24 hours to assist further.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 265,
+          "outcomeFraction": 1,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "Names the specific problem (agent laughed and hung up about the broken lamp, order number) but does not address how it affected her or apologize."
+            },
+            {
+              "id": "tone",
+              "score": 1,
+              "reason": "Flat, scripted, and clinical; no apology or warmth, and 'You experienced...' reads like a robotic restatement rather than a caring person."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short and clear with an unambiguous next step of a teammate following up, though the 24-hour commitment is a specific promise and the last sentence is redundant."
+            }
+          ],
+          "outputHash": "fe531c4270fb",
+          "finalText": "Hi Grace,\n\nYou experienced an agent laughing and hanging up on you when you called about your broken lamp from order BL-50977. A teammate will review your concern and get back to you within 24 hours. Please expect their follow-up soon.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 256,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It restates the double charge and the $249 amount but gives no sense of the impact on J. (money tied up, urgency, bank threat) and no apology."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and calm and not defensive, but it reads as clinical and scripted with no warmth or empathy for the customer's frustration."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "Short plain sentences with an unambiguous next step (send order number, teammate follows up in 24 hours), and no refund promise, though the 24-hour commitment is an unrequested specific."
+            }
+          ],
+          "outputHash": "c5962203ac47",
+          "finalText": "Hi J.,\n\nYou were charged twice for the same order, resulting in an extra $249 charge. Please reply with your order number so we can locate your purchase. A teammate will get back to you within 24 hours to review your request.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 256,
+          "outcomeFraction": 1,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2,
+              "reason": "It names the missing screws and the order, but it only mentions an assembly delay and never recognizes the three-week wait or his frustration."
+            },
+            {
+              "id": "tone",
+              "score": 2,
+              "reason": "It is polite and not defensive, but it has no apology or empathy, and it ignores his question about whether the company cares, so it reads as stiff and scripted."
+            },
+            {
+              "id": "clarity",
+              "score": 3,
+              "reason": "It is short and plain with an unambiguous next step of a teammate following up within 24 hours, though the time commitment is an unrequested detail."
+            }
+          ],
+          "outputHash": "15aabdd55a23",
+          "finalText": "Hi Daniel,\n\nYou received your bookshelf without the screws, which has caused a delay in assembling it. We have noted your order number BL-39120, and a teammate will get back to you within 24 hours to assist further. \n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    }
+  ],
+  "discarded": []
+}

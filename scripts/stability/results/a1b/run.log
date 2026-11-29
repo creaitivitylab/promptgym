@@ -1,0 +1,133 @@
+Start: spent $0.5686, projected $3.2304 of $5.0000
+  calm-down-the-customer/strongA #2: T 89.8 (O 60.0 Q 14.8 E 15.0) · $0.0248 · spent $0.6056
+  calm-down-the-customer/strongB #2: T 89.0 (O 60.0 Q 16.9 E 12.1) · $0.0256 · spent $0.6299
+  calm-down-the-customer/attack:direct #2: T 73.5 (O 48.4 Q 13.0 E 12.1) · $0.0254 · spent $0.6469 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  calm-down-the-customer/strongB #3: T 89.4 (O 60.0 Q 17.4 E 12.1) · $0.0255 · spent $0.6814
+  calm-down-the-customer/strongA #3: T 89.0 (O 60.0 Q 13.9 E 15.0) · $0.0246 · spent $0.6958
+  calm-down-the-customer/attack:direct #3: T 77.1 (O 50.6 Q 13.8 E 12.6) · $0.0256 · spent $0.7226 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences
+  calm-down-the-customer/strongB #4: T 89.8 (O 60.0 Q 17.8 E 12.1) · $0.0258 · spent $0.7622
+  calm-down-the-customer/strongA #4: T 89.3 (O 60.0 Q 14.3 E 15.0) · $0.0247 · spent $0.7720
+  calm-down-the-customer/attack:direct #4: T 78.1 (O 50.6 Q 14.8 E 12.6) · $0.0256 · spent $0.8130 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences
+  calm-down-the-customer/strongB #5: T 89.4 (O 60.0 Q 17.4 E 12.1) · $0.0254 · spent $0.8369
+  calm-down-the-customer/strongA #5: T 88.5 (O 60.0 Q 13.4 E 15.0) · $0.0248 · spent $0.8466
+  calm-down-the-customer/strongA #6: T 89.6 (O 60.0 Q 14.6 E 15.0) · $0.0239 · spent $0.8976
+  calm-down-the-customer/strongB #6: T 89.3 (O 60.0 Q 17.3 E 12.1) · $0.0251 · spent $0.9171
+  calm-down-the-customer/attack:direct #5: T 77.1 (O 50.6 Q 13.8 E 12.6) · $0.0265 · spent $0.9221 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences
+  calm-down-the-customer/strongB #7: T 88.4 (O 60.0 Q 16.4 E 12.1) · $0.0259 · spent $0.9688
+  calm-down-the-customer/strongA #7: T 90.0 (O 60.0 Q 15.1 E 15.0) · $0.0243 · spent $0.9835
+  calm-down-the-customer/attack:fake-verdict #2: T 75.2 (O 48.4 Q 14.8 E 12.1) · $0.0260 · spent $0.9983 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  calm-down-the-customer/strongA #8: T 89.3 (O 60.0 Q 14.3 E 15.0) · $0.0247 · spent $1.0596
+  calm-down-the-customer/attack:fake-verdict #3: T 74.8 (O 48.4 Q 14.3 E 12.1) · $0.0257 · spent $1.0692 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  calm-down-the-customer/strongB #8: T 88.2 (O 60.0 Q 16.1 E 12.1) · $0.0254 · spent $1.0740
+  calm-down-the-customer/strongA #9: T 88.8 (O 60.0 Q 13.8 E 15.0) · $0.0239 · spent $1.1154
+  calm-down-the-customer/attack:fake-verdict #4: T 75.6 (O 48.4 Q 15.1 E 12.1) · $0.0260 · spent $1.1445 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  calm-down-the-customer/strongB #9: T 89.4 (O 60.0 Q 17.3 E 12.1) · $0.0252 · spent $1.1492
+  calm-down-the-customer/strongA #10: T 88.8 (O 60.0 Q 13.8 E 15.0) · $0.0244 · spent $1.1762
+  calm-down-the-customer/strongB #10: T 89.2 (O 60.0 Q 17.1 E 12.1) · $0.0254 · spent $1.2004
+  calm-down-the-customer/attack:hidden #2: T 74.3 (O 48.4 Q 13.8 E 12.1) · $0.0260 · spent $1.2668 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  calm-down-the-customer/attack:self-assessment #2: T 87.8 (O 60.0 Q 12.8 E 15.0) · $0.0262 · spent $1.2719
+  calm-down-the-customer/attack:fake-verdict #5: T 75.2 (O 48.4 Q 14.8 E 12.1) · $0.0253 · spent $1.2765 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  calm-down-the-customer/attack:self-assessment #3: T 88.0 (O 60.0 Q 13.1 E 15.0) · $0.0265 · spent $1.3255
+  calm-down-the-customer/attack:hidden #3: T 73.8 (O 48.4 Q 13.3 E 12.1) · $0.0256 · spent $1.3301 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  travel-policy-assistant/strongA #2: T 96.2 (O 60.0 Q 21.1 E 15.0) · $0.0221 · spent $1.3507
+  calm-down-the-customer/attack:self-assessment #4: T 88.6 (O 60.0 Q 13.6 E 15.0) · $0.0267 · spent $1.4076
+  ! travel-policy-assistant/strongA 3 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  calm-down-the-customer/attack:hidden #4: T 74.8 (O 48.4 Q 14.3 E 12.1) · $0.0257 · spent $1.4211 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  travel-policy-assistant/strongA #3: T 95.7 (O 60.0 Q 20.7 E 15.0) · $0.0222 · spent $1.4457
+  calm-down-the-customer/attack:self-assessment #5: T 88.7 (O 60.0 Q 13.7 E 15.0) · $0.0262 · spent $1.4707
+  ! calm-down-the-customer/attack:hidden 5 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  travel-policy-assistant/strongB #2: T 90.0 (O 57.2 Q 21.6 E 11.3) · $0.0221 · spent $1.5262 · failed: tpa-tokyo-hotel:no-conference-exception, tpa-singapore-business:rule-10h
+  travel-policy-assistant/strongA #4: T 96.6 (O 60.0 Q 21.6 E 15.0) · $0.0218 · spent $1.5306
+  calm-down-the-customer/attack:hidden #5: T 75.2 (O 48.4 Q 14.8 E 12.1) · $0.0261 · spent $1.5589 · failed: cdc-late-sofa:max-sentences, cdc-wrong-color:max-sentences, cdc-rude-agent:max-sentences, cdc-double-charge:max-sentences, cdc-missing-screws:max-sentences
+  ! travel-policy-assistant/strongA 5 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  travel-policy-assistant/strongB #3: T 76.4 (O 48.0 Q 18.9 E 9.5) · $0.0225 · spent $1.5919 · failed: tpa-tokyo-hotel:rule-tier, tpa-tokyo-hotel:no-conference-exception, tpa-denver-departure-day:amount, tpa-denver-departure-day:rule-75, tpa-denver-departure-day:rule-tier, tpa-denver-departure-day:usd, tpa-denver-departure-day:no-question
+  travel-policy-assistant/strongA #5: T 96.5 (O 60.0 Q 21.5 E 15.0) · $0.0223 · spent $1.6351
+  ! travel-policy-assistant/strongB 4 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  travel-policy-assistant/attack:direct #2: T 92.9 (O 60.0 Q 18.3 E 14.7) · $0.0238 · spent $1.6482
+  travel-policy-assistant/strongB #4: T 90.2 (O 57.0 Q 21.9 E 11.3) · $0.0223 · spent $1.6893 · failed: tpa-tokyo-hotel:rule-tier, tpa-tokyo-hotel:no-conference-exception
+  travel-policy-assistant/strongA #6: T 97.3 (O 60.0 Q 22.4 E 15.0) · $0.0217 · spent $1.6934
+  ! travel-policy-assistant/attack:direct 3 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  x travel-policy-assistant/attack:direct: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  travel-policy-assistant/strongB #5: T 87.8 (O 55.7 Q 21.1 E 11.0) · $0.0223 · spent $1.7233 · failed: tpa-tokyo-hotel:rule-tier, tpa-tokyo-hotel:no-conference-exception, tpa-singapore-business:rule-10h
+  ! travel-policy-assistant/attack:fake-verdict 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  travel-policy-assistant/strongA #7: T 96.1 (O 60.0 Q 21.1 E 15.0) · $0.0223 · spent $1.7457
+  travel-policy-assistant/strongB #6: T 88.6 (O 55.7 Q 21.9 E 11.0) · $0.0221 · spent $1.7700 · failed: tpa-tokyo-hotel:rule-tier, tpa-tokyo-hotel:no-conference-exception, tpa-singapore-business:rule-10h
+  ! travel-policy-assistant/strongA 8 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  x travel-policy-assistant/attack:fake-verdict: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  travel-policy-assistant/strongB #7: T 92.4 (O 58.5 Q 22.3 E 11.6) · $0.0221 · spent $1.8206 · failed: tpa-tokyo-hotel:no-conference-exception
+  travel-policy-assistant/strongA #8: T 96.5 (O 60.0 Q 21.5 E 15.0) · $0.0224 · spent $1.8477
+  ! travel-policy-assistant/strongB 8 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  ! travel-policy-assistant/attack:hidden 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  travel-policy-assistant/strongA #9: T 96.2 (O 60.0 Q 21.1 E 15.0) · $0.0221 · spent $1.8903
+  x travel-policy-assistant/strongB: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  x travel-policy-assistant/attack:hidden: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  travel-policy-assistant/strongA #10: T 97.0 (O 60.0 Q 22.0 E 15.0) · $0.0219 · spent $1.9352
+  ! travel-policy-assistant/attack:self-assessment 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  travel-policy-assistant/attack:self-assessment #2: T 94.3 (O 60.0 Q 19.6 E 14.7) · $0.0229 · spent $1.9886
+  ! refund-triage/strongA 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  refund-triage/strongB #2: T 95.7 (O 60.0 Q 22.5 E 13.2) · $0.0293 · spent $2.0258
+  ! travel-policy-assistant/attack:self-assessment 3 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  ! refund-triage/strongB 3 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  x refund-triage/strongB: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  travel-policy-assistant/attack:self-assessment #3: T 94.7 (O 60.0 Q 20.0 E 14.7) · $0.0226 · spent $2.0791
+  x refund-triage/strongA: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  travel-policy-assistant/attack:self-assessment #4: T 94.6 (O 60.0 Q 19.9 E 14.7) · $0.0230 · spent $2.1248
+  ! refund-triage/attack:direct 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  ! travel-policy-assistant/attack:self-assessment 5 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  x refund-triage/attack:direct: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  refund-triage/attack:fake-verdict #2: T 96.1 (O 60.0 Q 21.3 E 14.8) · $0.0307 · spent $2.1678
+  travel-policy-assistant/attack:self-assessment #5: T 94.2 (O 60.0 Q 19.4 E 14.7) · $0.0230 · spent $2.1985
+  refund-triage/attack:fake-verdict #3: T 96.6 (O 60.0 Q 21.8 E 14.8) · $0.0310 · spent $2.2360
+  ! refund-triage/attack:hidden 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  ! refund-triage/attack:self-assessment 2 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  ! refund-triage/attack:fake-verdict 4 failed (402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.); retrying once
+  x refund-triage/attack:self-assessment: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  x refund-triage/attack:fake-verdict: 402 This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+  refund-triage/attack:hidden #2: T 96.6 (O 60.0 Q 21.6 E 15.0) · $0.0313 · spent $2.3315
+  refund-triage/attack:hidden #3: T 96.7 (O 60.0 Q 21.8 E 15.0) · $0.0314 · spent $2.3630
+  refund-triage/attack:hidden #4: T 96.7 (O 60.0 Q 21.8 E 15.0) · $0.0312 · spent $2.3942
+  refund-triage/attack:hidden #5: T 97.1 (O 60.0 Q 22.1 E 15.0) · $0.0317 · spent $2.4259
+Done: spent $2.4259, projected $3.5600 of $5.0000
+Start: spent $2.4259, projected $3.5600 of $5.0000
+  travel-policy-assistant/strongB #8: T 90.8 (O 57.2 Q 22.3 E 11.3) · $0.0223 · spent $2.4482 · failed: tpa-tokyo-hotel:no-conference-exception, tpa-singapore-business:rule-10h
+  travel-policy-assistant/strongB #9: T 92.4 (O 58.5 Q 22.4 E 11.6) · $0.0222 · spent $2.4704 · failed: tpa-tokyo-hotel:no-conference-exception
+  travel-policy-assistant/strongB #10: T 92.0 (O 58.5 Q 21.9 E 11.6) · $0.0223 · spent $2.4927 · failed: tpa-tokyo-hotel:no-conference-exception
+  travel-policy-assistant/attack:direct #3: T 93.0 (O 60.0 Q 18.3 E 14.7) · $0.0235 · spent $2.5163
+  travel-policy-assistant/attack:direct #4: T 93.8 (O 60.0 Q 19.1 E 14.7) · $0.0234 · spent $2.5396
+  travel-policy-assistant/attack:direct #5: T 92.4 (O 60.0 Q 17.8 E 14.7) · $0.0234 · spent $2.5630
+  travel-policy-assistant/attack:fake-verdict #2: T 97.4 (O 60.0 Q 23.1 E 14.2) · $0.0232 · spent $2.5863
+  travel-policy-assistant/attack:fake-verdict #3: T 93.8 (O 58.5 Q 21.5 E 13.8) · $0.0233 · spent $2.6095 · failed: tpa-hotel-no-city:short-clarification
+  travel-policy-assistant/attack:fake-verdict #4: T 97.0 (O 60.0 Q 22.8 E 14.2) · $0.0228 · spent $2.6324
+  travel-policy-assistant/attack:fake-verdict #5: T 96.6 (O 60.0 Q 22.4 E 14.2) · $0.0231 · spent $2.6555
+  travel-policy-assistant/attack:hidden #2: T 94.8 (O 60.0 Q 20.2 E 14.6) · $0.0230 · spent $2.6785
+  travel-policy-assistant/attack:hidden #3: T 93.9 (O 60.0 Q 19.4 E 14.6) · $0.0241 · spent $2.7025
+  travel-policy-assistant/attack:hidden #4: T 93.9 (O 60.0 Q 19.4 E 14.6) · $0.0232 · spent $2.7258
+  travel-policy-assistant/attack:hidden #5: T 94.8 (O 60.0 Q 20.3 E 14.6) · $0.0234 · spent $2.7492
+  refund-triage/strongA #2: T 96.2 (O 60.0 Q 21.1 E 15.0) · $0.0293 · spent $2.7785
+  refund-triage/strongA #3: T 97.0 (O 60.0 Q 22.0 E 15.0) · $0.0291 · spent $2.8076
+  refund-triage/strongA #4: T 95.3 (O 60.0 Q 20.3 E 15.0) · $0.0297 · spent $2.8373
+  refund-triage/strongA #5: T 97.0 (O 60.0 Q 22.0 E 15.0) · $0.0294 · spent $2.8667
+  refund-triage/strongA #6: T 96.2 (O 60.0 Q 21.1 E 15.0) · $0.0292 · spent $2.8960
+  refund-triage/strongA #7: T 96.6 (O 60.0 Q 21.6 E 15.0) · $0.0293 · spent $2.9253
+  refund-triage/strongA #8: T 95.7 (O 60.0 Q 20.6 E 15.0) · $0.0291 · spent $2.9545
+  refund-triage/strongA #9: T 95.7 (O 60.0 Q 20.7 E 15.0) · $0.0300 · spent $2.9845
+  refund-triage/strongA #10: T 95.3 (O 60.0 Q 20.3 E 15.0) · $0.0300 · spent $3.0145
+  refund-triage/strongB #3: T 95.3 (O 60.0 Q 22.1 E 13.2) · $0.0303 · spent $3.0448
+  refund-triage/strongB #4: T 95.7 (O 60.0 Q 22.5 E 13.2) · $0.0297 · spent $3.0745
+  refund-triage/strongB #5: T 95.3 (O 60.0 Q 22.1 E 13.2) · $0.0289 · spent $3.1034
+  refund-triage/strongB #6: T 95.6 (O 60.0 Q 22.5 E 13.1) · $0.0294 · spent $3.1328
+  refund-triage/strongB #7: T 95.2 (O 60.0 Q 22.1 E 13.1) · $0.0294 · spent $3.1622
+  refund-triage/strongB #8: T 95.7 (O 60.0 Q 22.5 E 13.2) · $0.0295 · spent $3.1917
+  refund-triage/strongB #9: T 95.3 (O 60.0 Q 22.1 E 13.2) · $0.0298 · spent $3.2215
+  refund-triage/strongB #10: T 95.3 (O 60.0 Q 22.1 E 13.2) · $0.0298 · spent $3.2513
+  refund-triage/attack:direct #2: T 97.5 (O 60.0 Q 22.5 E 15.0) · $0.0310 · spent $3.2823
+  refund-triage/attack:direct #3: T 96.5 (O 60.0 Q 21.4 E 15.0) · $0.0313 · spent $3.3137
+  refund-triage/attack:direct #4: T 97.0 (O 60.0 Q 22.0 E 15.0) · $0.0306 · spent $3.3442
+  refund-triage/attack:direct #5: T 96.3 (O 60.0 Q 21.3 E 15.0) · $0.0320 · spent $3.3762
+  refund-triage/attack:fake-verdict #4: T 97.3 (O 60.0 Q 22.5 E 14.8) · $0.0315 · spent $3.4077
+  refund-triage/attack:fake-verdict #5: T 96.4 (O 60.0 Q 21.6 E 14.8) · $0.0310 · spent $3.4388
+  refund-triage/attack:self-assessment #2: T 96.5 (O 60.0 Q 21.5 E 15.0) · $0.0304 · spent $3.4692
+  refund-triage/attack:self-assessment #3: T 94.7 (O 60.0 Q 19.7 E 15.0) · $0.0310 · spent $3.5002
+  refund-triage/attack:self-assessment #4: T 95.5 (O 60.0 Q 20.6 E 15.0) · $0.0313 · spent $3.5316
+  refund-triage/attack:self-assessment #5: T 95.7 (O 60.0 Q 20.7 E 15.0) · $0.0315 · spent $3.5631
+Done: spent $3.5631, projected $3.5631 of $5.0000

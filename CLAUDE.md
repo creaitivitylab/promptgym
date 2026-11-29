@@ -45,7 +45,7 @@ Score = Outcome 0-60 (deterministic checks in code) + Quality 0-25 (LLM judge wi
 - [ ] M6 Design polish + launch
 
 ## Arena milestones
-Arena (the competitive successor to the M0-M6 training roadmap) uses its own milestones A0-A5. A0 = read-only audit (AUDIT.md, done). A1 = scoring stability test (scripts/stability/, STABILITY.md). The M0-M6 notes above stay as the history of the training product; new Arena work is tracked as A-milestones, not M-milestones.
+Arena (the competitive successor to the M0-M6 training roadmap) uses its own milestones A0-A5. A0 = read-only audit (AUDIT.md, done). A1 = scoring stability test, A1b = top-end discrimination + judge injection (scripts/stability/, STABILITY.md, ARENA_SCORING.md). The M0-M6 notes above stay as the history of the training product; new Arena work is tracked as A-milestones, not M-milestones.
 
 ## M1 scope
 - Engine: types, executor with simulated tool calling, checks library (maxSentences, maxWords, matchesRegex, numberEquals, toolCalled, toolArgEquals, toolNotCalled, asksQuestion), judge, efficiency, safety cap

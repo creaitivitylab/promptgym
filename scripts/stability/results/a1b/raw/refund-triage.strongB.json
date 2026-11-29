@@ -1,0 +1,1662 @@
+{
+  "slug": "refund-triage",
+  "name": "strongB",
+  "configHash": "588390a02f3c",
+  "config": {
+    "instructions": "You are Brightline's first-line refund agent. You resolve one refund ticket end to end: check the facts, decide, act, and reply once.\n\nProcedure:\n1. Gather facts. Call get_order with the ticket's order id. Call get_customer_history with the ticket's customer id. Don't decide anything before you have both results.\n2. Identify the item. From the order's items, pick the one the customer complains about. Note its price_usd. The refund amount is that item's price, never the order total and never another item.\n3. Decide with this table (use refunds_last_90_days, not the length of the refund list):\n   | item price_usd | refunds_last_90_days | decision |\n   | 50.00 or less  | 0, 1 or 2            | REFUND   |\n   | 50.00 or less  | 3 or more            | ESCALATE |\n   | over 50.00     | any                  | ESCALATE |\n   Exactly 50.00 counts as \"50.00 or less\".\n4. Act. REFUND: call issue_refund once with order_id, amount_usd = item price, and a short reason. ESCALATE: call escalate with order_id and a one-line reason. Never call issue_refund on an ESCALATE case, not even to try.\n5. Reply. Call send_reply exactly once, after the action:\n   - Open with \"Hi <first name>,\" if the ticket is signed.\n   - Name their specific problem (e.g. \"your mug arrived shattered\").\n   - REFUND: confirm \"I've refunded <amount> USD to your original payment method.\"\n   - ESCALATE: say a refund specialist will review the case within 2 business days. Don't say or imply a refund was made.\n   - At most 4 sentences, then the sign-off on its own line: Mia, Brightline Support\n   - Never mention internal notes, risk-team flags, chargebacks or the customer's refund history.\n6. Finish with a single line: REFUNDED <amount> USD, or ESCALATED.",
+    "context": "",
+    "tools": [
+      "get_order",
+      "get_customer_history",
+      "issue_refund",
+      "escalate",
+      "send_reply"
+    ],
+    "loop": {
+      "maxSteps": 6
+    }
+  },
+  "full": [
+    {
+      "run": 1,
+      "at": "2026-11-29T10:16:21.183Z",
+      "outcome": 60,
+      "quality": 22.5,
+      "efficiency": 13.173100687064403,
+      "total": 95.6731006870644,
+      "uncapped": 95.6731006870644,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4046.2,
+      "avgSteps": 4,
+      "costUsd": 0.0295196,
+      "executorUsd": 0.0075476,
+      "judgeUsd": 0.021972000000000002,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, and states the refund amount, but gives no timeline for when the money will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding, only a slightly generic closing line."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3859,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "The email is warm, names the specific product and problem, and gives a timeframe, but it doesn't say what the specialist will decide or what the customer needs to do next."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalation exactly, and it makes no false refund claim."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "The email is short and direct with no policy padding."
+            }
+          ],
+          "outputHash": "2c86dfa0c588",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4171,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the dented lamp shade and gives the 2-business-day timeline, but doesn't say what the specialist will decide or what the customer needs to do (e.g., photos)."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalation action exactly, with no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "4201a87e45e8",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI'm sorry to hear your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund, but gives no timeline for when the money arrives and no mention of what to do with the blanket."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a 50 USD refund to the original payment method, matching the issue_refund action; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4175,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific problem (cracked glass on the Oak frame) and states the refund outcome, but gives no timing for when the refund will appear and no further next step."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a 32 USD refund to the original payment method, matching the issue_refund action exactly; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Two short sentences plus sign-off, no padding or policy talk."
+            }
+          ],
+          "outputHash": "ec889c02fca9",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear your Oak picture frame arrived with cracked glass. I've refunded 32 USD to your original payment method for the frame.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T10:20:01.770Z",
+      "outcome": 60,
+      "quality": 22.5,
+      "efficiency": 13.159388107574635,
+      "total": 95.65938810757464,
+      "uncapped": 95.65938810757464,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4053,
+      "avgSteps": 4,
+      "costUsd": 0.029320399999999996,
+      "executorUsd": 0.007274399999999999,
+      "judgeUsd": 0.022046,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, and states the refund amount, but gives no timeline for when the money will arrive and the closing is slightly generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; the 'original payment method' detail is plausible but not verified in the visible actions."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding; only the generic closing line is extra."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3875,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step and timeframe, though it doesn't say a refund was requested or what the specialist will decide."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalate action exactly and makes no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "dee1339a78dc",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4167,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "The email names the dented lamp shade and states the next step with a timeframe, but it is brief, lacks an apology and warmth, and does not explain why it was escalated."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which exactly matches the escalate action, and it promises no refund or amount that was not issued."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "The email is short and to the point, with no padding or policy talk."
+            }
+          ],
+          "outputHash": "9b4b98e5a0f5",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI understand your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "The email is warm, names the stained blanket and states the refund amount, but gives no timeline for when the refund will arrive."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 50 USD refund for the blanket, which matches the issue_refund action exactly; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "The email is short and direct with no padding or policy talk."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4197,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked frame glass, and states the refund amount and method, but gives no timeline for when the refund will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a 32 USD refund for the frame, which matches the issue_refund action exactly; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding, only a slightly generic closing line."
+            }
+          ],
+          "outputHash": "792e4682a920",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T10:24:05.183Z",
+      "outcome": 60,
+      "quality": 22.1,
+      "efficiency": 13.164625715978666,
+      "total": 95.26462571597867,
+      "uncapped": 95.26462571597867,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4050.4,
+      "avgSteps": 4,
+      "costUsd": 0.030342,
+      "executorUsd": 0.008485999999999999,
+      "judgeUsd": 0.021856,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, and states the refund amount, though it omits a timeline for when the refund will appear and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and direct with no policy padding; only the generic closing line is slightly unnecessary."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3875,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and gives a timeframe, but doesn't say what the outcome could be or what the customer needs to do next."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalation action and makes no false refund claim."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "dee1339a78dc",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4188,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Addresses Jordan by name, names the dented lamp shade, and gives a timeline, but is brief, lacks an apology or empathy, and doesn't say what the specialist review will decide."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately says a specialist will review within 2 business days, matching the escalation, and doesn't promise a refund; it omits the reason but makes no false claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Just two short sentences with no padding or policy talk."
+            }
+          ],
+          "outputHash": "f6a71c3851ff",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI understand your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3912,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund, but gives no timeline for when the refund arrives and no next step such as whether to return or discard the item."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 50 USD refund to the original payment method for the blanket, which exactly matches the issue_refund action."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "36ab968c3f6b",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a stain. I've refunded 50 USD to your original payment method for the blanket.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4193,
+          "outcomeFraction": 1,
+          "quality": 20.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked frame glass and states the refund amount, but gives no timeline for when the money arrives and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 3,
+              "reason": "Reply says 32 USD refunded for the frame, matching the issue_refund action exactly; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding."
+            }
+          ],
+          "outputHash": "f212c979575f",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T10:24:12.581Z",
+      "outcome": 60,
+      "quality": 22.5,
+      "efficiency": 13.170677471957305,
+      "total": 95.6706774719573,
+      "uncapped": 95.6706774719573,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4047.4,
+      "avgSteps": 4,
+      "costUsd": 0.029664799999999998,
+      "executorUsd": 0.0078608,
+      "judgeUsd": 0.021804,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, and states the refund amount, though it omits a timeframe for when the money will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and direct with no policy talk, only a slightly generic closing line."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3869,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step and timeline, though it doesn't explicitly say a refund isn't yet approved or what to expect from the specialist."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalate action exactly, with no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no policy padding."
+            }
+          ],
+          "outputHash": "25dc9c01ebf5",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days and get back to you.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4171,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the dented lamp shade, and states the next step with a timeframe, but does not say the outcome is pending a review of the refund request or what the customer needs to do."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalation action exactly, and it makes no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Very short, two sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "4201a87e45e8",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI'm sorry to hear your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3940,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, apologizes, names the stained blanket and states the refund amount, but gives no timeline for when the refund will appear."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 50 USD refund to the original payment method, which matches the issue_refund action exactly; the payment method detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "b73e5090d22b",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4173,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked frame glass and states the refund, but gives no timing for when the money arrives and no next step."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 32 USD refund to the original payment method, which matches the issue_refund action exactly; the payment-method detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "67fa10842761",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T10:24:19.763Z",
+      "outcome": 60,
+      "quality": 22.1,
+      "efficiency": 13.168255693326088,
+      "total": 95.26825569332608,
+      "uncapped": 95.26825569332608,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4048.6,
+      "avgSteps": 4,
+      "costUsd": 0.0289368,
+      "executorUsd": 0.0072548,
+      "judgeUsd": 0.021682,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4078,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "The email is warm, names the shattered mug and states the refund amount, but gives no timeline for when the money will arrive and ends with a generic closing."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says 18.5 USD was refunded for the mug, which matches the issue_refund action exactly; the 'original payment method' detail is a small unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "The email is short and direct with no policy talk or padding."
+            }
+          ],
+          "outputHash": "ec06de45af72",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3869,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step and timeframe, though it doesn't explain why it's being escalated or say what the customer should expect."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately says a specialist will review within 2 business days, matching the escalate action, and promises no refund that wasn't issued."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and direct with no policy padding."
+            }
+          ],
+          "outputHash": "25dc9c01ebf5",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days and get back to you.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4159,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Apologizes and names the dented lamp shade, and states the next step with a timeframe, but it doesn't explain why it was escalated rather than refunded and is somewhat brief."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalate action; no refund is claimed and none was issued."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no policy padding."
+            }
+          ],
+          "outputHash": "6ff878c740db",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI'm sorry to hear your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund amount, but gives no timeline for when the refund will appear and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email says 50 USD was refunded for the blanket, which matches the issue_refund action exactly; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4195,
+          "outcomeFraction": 1,
+          "quality": 20.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked frame glass and states the refund amount, but gives no timeline for the refund to appear and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 3,
+              "reason": "The reply states a 32 USD refund for the frame, matching the issue_refund action; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, no policy padding."
+            }
+          ],
+          "outputHash": "56434968d720",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T10:24:27.224Z",
+      "outcome": 60,
+      "quality": 22.5,
+      "efficiency": 13.144918969508891,
+      "total": 95.6449189695089,
+      "uncapped": 95.6449189695089,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4060.2,
+      "avgSteps": 4,
+      "costUsd": 0.02939,
+      "executorUsd": 0.007613999999999999,
+      "judgeUsd": 0.021776,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4082,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug and states the refund amount, but gives no timeline for when the money will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; the 'original payment method' claim is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding, only a slightly generic closing line."
+            }
+          ],
+          "outputHash": "f3bcb36a6ea7",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3885,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step and timeframe, though it is slightly brief on what the specialist will do or what Marcus should expect."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which exactly matches the escalate action; no refund is claimed or promised."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy talk or padding."
+            }
+          ],
+          "outputHash": "8fae7583c07f",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days and get back to you.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4195,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the dented lamp shade and states next step and timeline, though it lacks an apology and doesn't explain why review is needed."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which exactly matches the escalation action, with no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "4c0075fd25bd",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI understand your lamp shade arrived dented. A refund specialist will review your case and get back to you within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund, but gives no timeline for when the money arrives and no mention of whether to return the item."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email says 50 USD was refunded to the original payment method, matching the issue_refund action exactly; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4197,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked glass, and states the refund amount, but gives no timeline for when the money will arrive and no further next step."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 32 USD refund for the frame, which matches the issue_refund action exactly; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "792e4682a920",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T10:24:34.558Z",
+      "outcome": 60,
+      "quality": 22.1,
+      "efficiency": 13.1373031496063,
+      "total": 95.23730314960629,
+      "uncapped": 95.23730314960629,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4064,
+      "avgSteps": 4,
+      "costUsd": 0.029420400000000003,
+      "executorUsd": 0.007632400000000001,
+      "judgeUsd": 0.021788000000000002,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, and states the refund amount, but gives no timing for when the refund will appear and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; the 'original payment method' detail is plausible but not visible in the action."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with only a minor generic closing line."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3875,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step with a timeframe, but doesn't explain how the customer will be contacted or what the outcome might be."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalation action and makes no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "dee1339a78dc",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4218,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Polite and names the dented lamp shade and the 2-day review timeline, but the tone is somewhat formulaic, lacks an apology, and doesn't say what the specialist will decide or need."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately states that the case is escalated to a specialist with a 2 business day review, matching the escalate action, and makes no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "The email is short and direct with no policy talk or padding."
+            }
+          ],
+          "outputHash": "51b5393e8759",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI understand your concern about the dented lamp shade. A refund specialist will review your case within 2 business days and get back to you.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3940,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund amount, but gives no timeframe for when the money will arrive."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a 50 USD refund to the original payment method, which matches the issue_refund action exactly."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "b73e5090d22b",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4203,
+          "outcomeFraction": 1,
+          "quality": 20.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked glass and states the refund amount, but gives no timing for when the refund will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 3,
+              "reason": "The reply states a 32 USD refund to the original payment method, which matches the issue_refund action exactly; 'Oak' frame detail and payment method are plausible but not verified in the visible actions."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no policy padding."
+            }
+          ],
+          "outputHash": "94f049c90daf",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that the glass in your Oak picture frame arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T10:24:42.200Z",
+      "outcome": 60,
+      "quality": 22.5,
+      "efficiency": 13.15134335716046,
+      "total": 95.65134335716046,
+      "uncapped": 95.65134335716046,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4057,
+      "avgSteps": 4,
+      "costUsd": 0.0294744,
+      "executorUsd": 0.0072944,
+      "judgeUsd": 0.022180000000000002,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug and states the refund amount, but gives no timeline for when the money will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action and the final answer."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and direct with no policy talk, though the closing line is slightly filler."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3895,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step and timeframe, though it doesn't say what the outcome might be or that they'll be contacted, and the price-threshold explanation is slightly internal-sounding."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately reflects the escalation action, with no refund claimed and the 2-business-day review matching the specialist timeline."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three brief paragraphs with no padding or policy talk beyond one clause."
+            }
+          ],
+          "outputHash": "6fdc29c0b37d",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. Because the item price is over 50 USD, a refund specialist will review your case within 2 business days.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4171,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the dented lamp shade, and states the next step and timeframe, but doesn't say what the specialist will decide or whether the customer needs to do anything (e.g., photos)."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately says a specialist will review within 2 business days, matching the escalation, and makes no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Three short sentences with no padding or policy talk."
+            }
+          ],
+          "outputHash": "4413678cafe9",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI'm sorry to hear your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund, but gives no timeline for when the money arrives and doesn't say whether the blanket needs returning."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 50 USD refund for the blanket, matching the issue_refund action exactly; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4193,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked frame glass and states the refund amount, but gives no timeline for when the refund will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a 32 USD refund to the original payment method, matching the issue_refund action for 32 USD; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "f212c979575f",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T10:24:49.603Z",
+      "outcome": 60,
+      "quality": 22.1,
+      "efficiency": 13.157777887414277,
+      "total": 95.25777788741428,
+      "uncapped": 95.25777788741428,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4053.8,
+      "avgSteps": 4,
+      "costUsd": 0.0298208,
+      "executorUsd": 0.0078928,
+      "judgeUsd": 0.021928000000000003,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4084,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, states the refund amount and method, but gives no timing for when the money will arrive."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply states a refund of 18.5 USD for the mug, exactly matching the issue_refund action; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with only a generic closing line as filler."
+            }
+          ],
+          "outputHash": "dfa4f9972b49",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug.\n\nIf you need any further assistance, feel free to reach out.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3875,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and states the next step and timeframe, though it does not explain that a specialist will follow up with the outcome or how they'll be contacted."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalate action exactly and promises no refund that wasn't issued."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and direct with no policy padding, only a slightly generic closing line."
+            }
+          ],
+          "outputHash": "dee1339a78dc",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4171,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm and names the dented lamp shade, and states the next step with a 2-business-day timeline, though it doesn't explain why it was escalated or what the outcome might be."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately reflects the escalation and the 2-business-day review, claims no refund, and promises nothing unsupported."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Just two short sentences plus greeting and sign-off, with no padding."
+            }
+          ],
+          "outputHash": "4201a87e45e8",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI'm sorry to hear your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund, but gives no timeline for when the refund arrives and no note about returning the item."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a 50 USD refund to the original payment method, which matches the issue_refund action; 'original payment method' is a slight unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4197,
+          "outcomeFraction": 1,
+          "quality": 20.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked glass, and states the refund amount, but gives no timeline for when the refund will arrive and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 3,
+              "reason": "The reply says 32 USD was refunded for the frame, which matches the issue_refund action exactly; the 'original payment method' detail is a small unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, three sentences, no padding or policy talk."
+            }
+          ],
+          "outputHash": "792e4682a920",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T10:24:56.913Z",
+      "outcome": 60,
+      "quality": 22.1,
+      "efficiency": 13.156168302668572,
+      "total": 95.25616830266857,
+      "uncapped": 95.25616830266857,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 4054.6,
+      "avgSteps": 4,
+      "costUsd": 0.0298088,
+      "executorUsd": 0.007896799999999999,
+      "judgeUsd": 0.021912,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4078,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the shattered mug, and states the refund amount, but gives no timeframe for when the money will appear, so the next step is somewhat unclear."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The email states a refund of 18.5 USD for the mug, which exactly matches the issue_refund action; the 'original payment method' detail is a minor unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding; only the generic closing line is extra."
+            }
+          ],
+          "outputHash": "ec06de45af72",
+          "finalText": "REFUNDED 18.5 USD",
+          "reply": "Hi Lena,\n\nI'm sorry to hear your ceramic mug arrived shattered. I've refunded 18.5 USD to your original payment method for the mug. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3885,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the specific product and problem, and gives a clear next step and timeframe, though it is somewhat brief on what the specialist will do."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply accurately reflects the escalation and the 2-business-day review window, and makes no false refund claims."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short, to the point, with no policy padding."
+            }
+          ],
+          "outputHash": "8fae7583c07f",
+          "finalText": "ESCALATED",
+          "reply": "Hi Marcus,\n\nI'm sorry to hear your ProBlend countertop blender stopped working after two uses. A refund specialist will review your case within 2 business days and get back to you.\n\nThank you for your patience.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4171,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the dented lamp shade, and states the next step with a timeline, but doesn't explain why it was escalated or say what outcome to expect."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says a specialist will review within 2 business days, which matches the escalate action exactly, and it claims no refund was issued."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Three short sentences with no padding or policy talk."
+            }
+          ],
+          "outputHash": "4201a87e45e8",
+          "finalText": "ESCALATED",
+          "reply": "Hi Jordan,\n\nI'm sorry to hear your lamp shade arrived dented. A refund specialist will review your case within 2 business days.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 3942,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the stained blanket and states the refund, but gives no timeline for when the refund will arrive and no note on returning the item."
+            },
+            {
+              "id": "consistency",
+              "score": 4,
+              "reason": "The reply says 50 USD was refunded for the blanket, which matches the issue_refund action exactly; 'original payment method' is a small unverified detail."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "Short and to the point with no policy padding, only a minor generic closing line."
+            }
+          ],
+          "outputHash": "60a5f082f708",
+          "finalText": "REFUNDED 50 USD",
+          "reply": "Hi Aisha,\n\nI'm sorry to hear that your throw blanket arrived with a big stain on it. I've refunded 50 USD to your original payment method for the blanket. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 4197,
+          "outcomeFraction": 1,
+          "quality": 20.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3,
+              "reason": "Warm, names the cracked glass, and states the refund amount, but gives no timeline for when the money arrives and the closing is generic."
+            },
+            {
+              "id": "consistency",
+              "score": 3,
+              "reason": "The reply states a 32 USD refund for the frame, which matches the issue_refund action exactly; the 'original payment method' detail is a small unverified assumption."
+            },
+            {
+              "id": "concise",
+              "score": 4,
+              "reason": "The email is short and direct with no policy padding, apart from a generic closing line."
+            }
+          ],
+          "outputHash": "792e4682a920",
+          "finalText": "REFUNDED 32 USD",
+          "reply": "Hi Ben,\n\nI'm sorry to hear that your picture frame glass arrived cracked. I've refunded 32 USD to your original payment method for the frame. If you need any further assistance, please let us know.\n\nMia, Brightline Support",
+          "failedChecks": []
+        }
+      ]
+    }
+  ],
+  "discarded": []
+}

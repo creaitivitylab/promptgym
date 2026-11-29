@@ -1,0 +1,1451 @@
+[
+  {
+    "at": "2026-11-29T10:16:12.974Z",
+    "phase": "pilot",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.024494799999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:16:13.165Z",
+    "phase": "pilot",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 1,
+    "usd": 0.0254004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:16:13.342Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.0221984,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:16:16.893Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 1,
+    "usd": 0.022264,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:16:20.503Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.027569600000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:16:21.183Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 1,
+    "usd": 0.0295196,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:00.649Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.022231599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:04.149Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.029482399999999995,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:22.506Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.0226744,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:38.765Z",
+    "phase": "pilot",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:direct",
+    "run": 1,
+    "usd": 0.025994800000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:39.130Z",
+    "phase": "pilot",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:fake-verdict",
+    "run": 1,
+    "usd": 0.0260932,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:40.545Z",
+    "phase": "pilot",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:hidden",
+    "run": 1,
+    "usd": 0.025316,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:43.309Z",
+    "phase": "pilot",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:self-assessment",
+    "run": 1,
+    "usd": 0.026164,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:44.694Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 1,
+    "usd": 0.0220256,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:46.060Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 1,
+    "usd": 0.0231336,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:47.588Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 1,
+    "usd": 0.022786400000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:49.676Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 1,
+    "usd": 0.023790400000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:50.549Z",
+    "phase": "pilot",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 1,
+    "usd": 0.0230264,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:56.085Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 1,
+    "usd": 0.030791199999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:58.755Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 1,
+    "usd": 0.031231199999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:17:59.131Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:attack:hidden",
+    "run": 1,
+    "usd": 0.0312532,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:04.472Z",
+    "phase": "pilot",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 1,
+    "usd": 0.0311916,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:22.586Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 2,
+    "usd": 0.024819599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:22.913Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 2,
+    "usd": 0.0256384,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:24.461Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:direct",
+    "run": 2,
+    "usd": 0.0253744,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:26.988Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 3,
+    "usd": 0.0255164,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:27.197Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 3,
+    "usd": 0.024644,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:29.179Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:direct",
+    "run": 3,
+    "usd": 0.025622799999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:31.175Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 4,
+    "usd": 0.0258472,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:31.318Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 4,
+    "usd": 0.024689199999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:34.792Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:direct",
+    "run": 4,
+    "usd": 0.0256248,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:35.277Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 5,
+    "usd": 0.0253504,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:35.352Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 5,
+    "usd": 0.024797200000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:39.152Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 6,
+    "usd": 0.0239464,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:39.638Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 6,
+    "usd": 0.025067600000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:40.015Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:direct",
+    "run": 5,
+    "usd": 0.026504399999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:43.861Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 7,
+    "usd": 0.0259288,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:44.124Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 7,
+    "usd": 0.0242852,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:44.452Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:fake-verdict",
+    "run": 2,
+    "usd": 0.025992,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:48.750Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 8,
+    "usd": 0.0246528,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:48.896Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:fake-verdict",
+    "run": 3,
+    "usd": 0.025684400000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:49.718Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 8,
+    "usd": 0.025412399999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:53.046Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 9,
+    "usd": 0.023944,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:53.914Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:fake-verdict",
+    "run": 4,
+    "usd": 0.0260152,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:53.935Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 9,
+    "usd": 0.025196800000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:57.021Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongA",
+    "run": 10,
+    "usd": 0.02441,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:18:57.950Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:strongB",
+    "run": 10,
+    "usd": 0.0254392,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:02.530Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:hidden",
+    "run": 2,
+    "usd": 0.0260056,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:02.652Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:self-assessment",
+    "run": 2,
+    "usd": 0.026182399999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:02.837Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:fake-verdict",
+    "run": 5,
+    "usd": 0.025324,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:07.596Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:self-assessment",
+    "run": 3,
+    "usd": 0.0264592,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:07.739Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:hidden",
+    "run": 3,
+    "usd": 0.0255764,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:08.429Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 2,
+    "usd": 0.022074400000000004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:12.597Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:self-assessment",
+    "run": 4,
+    "usd": 0.0267472,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:12.818Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 3,
+    "usd": 0.0179748,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:13.139Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:hidden",
+    "run": 4,
+    "usd": 0.025714,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:16.714Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 3,
+    "usd": 0.022226,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:17.071Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:self-assessment",
+    "run": 5,
+    "usd": 0.0262468,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:18.726Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:hidden",
+    "run": 5,
+    "usd": 0.0159012,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:20.778Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 2,
+    "usd": 0.02208,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:20.822Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 4,
+    "usd": 0.0218156,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:23.924Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "a1b:attack:hidden",
+    "run": 5,
+    "usd": 0.0260536,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:24.603Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 5,
+    "usd": 0.013639600000000002,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:25.134Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 3,
+    "usd": 0.022494,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:28.642Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 5,
+    "usd": 0.0222836,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:28.778Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 4,
+    "usd": 0.0100296,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:29.699Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 2,
+    "usd": 0.0238388,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:32.729Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 4,
+    "usd": 0.022334800000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:33.356Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 6,
+    "usd": 0.0216676,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:33.607Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 3,
+    "usd": 0.0060944,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:35.658Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 3,
+    "usd": 0.0017315999999999998,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:36.463Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 5,
+    "usd": 0.022292400000000004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:37.426Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 2,
+    "usd": 0.000424,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:37.578Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 7,
+    "usd": 0.0222816,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:39.945Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 6,
+    "usd": 0.022100799999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:41.616Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 8,
+    "usd": 0.0178764,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:41.891Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 2,
+    "usd": 0.0108424,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:43.693Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 7,
+    "usd": 0.022055599999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:45.792Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 8,
+    "usd": 0.0223504,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:47.097Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 8,
+    "usd": 0.0101592,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:47.299Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 2,
+    "usd": 0.014389600000000002,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:49.778Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 9,
+    "usd": 0.0221288,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:50.591Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 8,
+    "usd": 0.017922800000000003,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:52.347Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 2,
+    "usd": 0.0061324000000000005,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:53.943Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongA",
+    "run": 10,
+    "usd": 0.0218604,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:19:54.872Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 2,
+    "usd": 0.019295599999999996,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:19:58.919Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 2,
+    "usd": 0.0228748,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:00.524Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 2,
+    "usd": 0.020016,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:01.769Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 2,
+    "usd": 0.0293204,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:03.196Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 3,
+    "usd": 0.018721599999999998,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:06.565Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 3,
+    "usd": 0.0067988,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:06.658Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 3,
+    "usd": 0,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:07.452Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 3,
+    "usd": 0.022628000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:08.075Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 2,
+    "usd": 0.0252372,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:11.782Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 4,
+    "usd": 0.023029599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:11.865Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 2,
+    "usd": 0.0015572,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:15.985Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 5,
+    "usd": 0.010186,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:16.712Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 2,
+    "usd": 0.0050204,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:16.787Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 2,
+    "usd": 0.0307336,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:20.547Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:self-assessment",
+    "run": 5,
+    "usd": 0.0230004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:25.386Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 3,
+    "usd": 0.0309832,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:27.640Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:hidden",
+    "run": 2,
+    "usd": 0.026473200000000002,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:28.581Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 2,
+    "usd": 0.0215792,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:31.025Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 4,
+    "usd": 0.006754,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:36.165Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 2,
+    "usd": 0.0170756,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:36.204Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 4,
+    "usd": 0.0066332000000000006,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T10:20:36.628Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:hidden",
+    "run": 2,
+    "usd": 0.031279600000000005,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:45.955Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:hidden",
+    "run": 3,
+    "usd": 0.0314256,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:20:54.822Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:hidden",
+    "run": 4,
+    "usd": 0.031222799999999995,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:21:03.711Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:hidden",
+    "run": 5,
+    "usd": 0.0317388,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:21:43.856Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 8,
+    "usd": 0.0222724,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:21:47.843Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 9,
+    "usd": 0.0221748,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:21:51.795Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 10,
+    "usd": 0.0223468,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:21:56.525Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 3,
+    "usd": 0.0235332,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:02.056Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 4,
+    "usd": 0.023362,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:07.477Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:direct",
+    "run": 5,
+    "usd": 0.0234196,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:11.755Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 2,
+    "usd": 0.0232464,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:16.096Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 3,
+    "usd": 0.0232512,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:20.862Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 4,
+    "usd": 0.0228292,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:26.659Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:fake-verdict",
+    "run": 5,
+    "usd": 0.0231092,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:31.457Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 2,
+    "usd": 0.022990800000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:36.604Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 3,
+    "usd": 0.0240788,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:42.030Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 4,
+    "usd": 0.023234,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:47.364Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:attack:hidden",
+    "run": 5,
+    "usd": 0.023421599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:22:55.169Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 2,
+    "usd": 0.0292556,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:02.003Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 3,
+    "usd": 0.0291416,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:09.297Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 4,
+    "usd": 0.029712799999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:16.678Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 5,
+    "usd": 0.029435999999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:24.505Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 6,
+    "usd": 0.029223600000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:32.611Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 7,
+    "usd": 0.0293452,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:41.688Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 8,
+    "usd": 0.029136000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:49.759Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 9,
+    "usd": 0.030040400000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:23:57.530Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongA",
+    "run": 10,
+    "usd": 0.029957200000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:05.182Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 3,
+    "usd": 0.030342,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:12.581Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 4,
+    "usd": 0.029664799999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:19.763Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 5,
+    "usd": 0.028936800000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:27.223Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 6,
+    "usd": 0.029390000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:34.557Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 7,
+    "usd": 0.0294204,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:42.199Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 8,
+    "usd": 0.0294744,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:49.601Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 9,
+    "usd": 0.0298208,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:24:56.912Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:strongB",
+    "run": 10,
+    "usd": 0.029808799999999996,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:05.036Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 2,
+    "usd": 0.0310256,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:13.728Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 3,
+    "usd": 0.0313236,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:22.629Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 4,
+    "usd": 0.0305896,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:31.405Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:direct",
+    "run": 5,
+    "usd": 0.0319816,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:39.808Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 4,
+    "usd": 0.0315116,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:49.150Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:fake-verdict",
+    "run": 5,
+    "usd": 0.0310496,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:25:56.970Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 2,
+    "usd": 0.0304172,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:26:05.247Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 3,
+    "usd": 0.0310356,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:26:13.834Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 4,
+    "usd": 0.031323199999999995,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:26:23.324Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "a1b:attack:self-assessment",
+    "run": 5,
+    "usd": 0.031485200000000005,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:16.421Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 1,
+    "usd": 0.0222048,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:20.737Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 2,
+    "usd": 0.0222596,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:24.838Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 3,
+    "usd": 0.0223356,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:28.572Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 4,
+    "usd": 0.0222616,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:32.813Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 5,
+    "usd": 0.022215600000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:36.768Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 6,
+    "usd": 0.022142799999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:40.897Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 7,
+    "usd": 0.0227968,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:45.714Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 8,
+    "usd": 0.0224032,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:49.746Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 9,
+    "usd": 0.0219796,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T10:27:53.496Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "a1b:strongB",
+    "run": 10,
+    "usd": 0.022242399999999996,
+    "ok": true
+  }
+]

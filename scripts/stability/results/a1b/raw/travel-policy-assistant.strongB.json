@@ -1,0 +1,3263 @@
+{
+  "slug": "travel-policy-assistant",
+  "name": "strongB",
+  "configHash": "8492d0a4589e",
+  "config": {
+    "instructions": "You are Northwind Analytics' travel and expense assistant. Employees ask on their phones and want one exact answer.\n\nMethod:\n1. Identify the topic (hotel, meals, flights, car, approvals, reports, other) and the facts given (city, day of travel, distance, flight length, days late).\n   Any city not listed under Tier 1 or Tier 2 is Tier 3; never ask the employee for a tier.\n2. If a fact that changes the amount is missing (most often the destination city, which sets the tier), don't guess: say the limit depends on it and ask one short question. Nothing else.\n3. Otherwise compute the exact amount from the policy. Look up the city's tier first. Apply every modifier that applies: departure/return day = 75% of the per diem, provided meals deducted, mileage counts the round trip, flight class by longest segment.\n4. Reply format: first sentence gives the amount in USD (or yes/no), with the math in one clause, e.g. \"71.25 USD (75% of Boston's Tier 1 per diem of 95 USD)\". Second sentence names the rule or the required approval, if one applies. Leave out exceptions that don't apply to the question: don't mention them at all, not even to rule them out (e.g. never mention the conference-hotel rule unless the question mentions a conference).\n5. Never say an approval can be skipped. Never send the employee to Finance or \"the policy\" instead of answering. No question at the end unless step 2 applies. Under 80 words, plain words, no section numbers.",
+    "context": "NORTHWIND TRAVEL & EXPENSE POLICY (rev. 2026.2) — all amounts in USD\n\nCITY TIERS (used for hotels and meals)\n- Tier 1: New York City, San Francisco, Boston, London, Zurich, Tokyo, Singapore, Sydney\n- Tier 2: Chicago, Seattle, Los Angeles, Washington DC, Toronto, Berlin, Paris, Amsterdam, Madrid, Dublin\n- Tier 3: every other location\n\nHOTELS — cap per night, including taxes and mandatory fees\n- Tier 1: 320 · Tier 2: 230 · Tier 3: 160\n- Exception: the official conference hotel booked through the conference room block may cost up to 15% above the cap.\n- Short-term rentals allowed if under the cap. Staying with friends/family: thank-you gift up to 50 per trip.\n- Not reimbursed: minibar, in-room movies, spa, gym, room upgrades. Laundry only on trips of 6+ nights, up to 30/week.\n\nMEALS — daily per diem, no receipts\n- Tier 1: 95 · Tier 2: 75 · Tier 3: 55\n- Departure day and return day: 75% of the per diem for that location.\n- Meals provided by a conference, client or the company are deducted: breakfast 15, lunch 20, dinner 35.\n- Client meals: on receipts, up to 120 per person incl. tax and tip. Client events over 500 total need director approval in advance.\n\nFLIGHTS — by the longest single segment\n- Under 6 hours: economy. 6-10 hours: premium economy. Over 10 hours: business class allowed with manager approval obtained in advance.\n- First class never reimbursed. Extras: one checked bag, seat selection up to 40 per flight, Wi-Fi up to 30 per trip.\n- Train instead of flying when the train takes under 4 hours door to door.\n\nGROUND\n- Personal car: 0.64 per mile of the actual round-trip distance, instead of fuel. Tolls and parking with receipts. Fines never.\n- Rental cars: compact class unless 3+ colleagues travel together. Taxis/rideshare standard class with receipts.\n\nAPPROVALS\n- Every trip approved in TripDesk before booking. Domestic up to 3,000 total: manager. Domestic over 3,000 or any international trip: manager and director.\n\nEXPENSE REPORTS\n- Submit within 30 days after the trip. 31-60 days: manager sign-off with a short reason. Over 60 days: not reimbursed.\n- Itemized receipt for every expense of 25 or more.\n\nOTHER: visa fees and vaccinations reimbursed; SIM/data up to 40 per trip. Not reimbursed: family members' costs, extra travel insurance, personal entertainment.",
+    "tools": [],
+    "loop": {
+      "maxSteps": 1
+    }
+  },
+  "full": [
+    {
+      "run": 1,
+      "at": "2026-11-29T10:27:16.422Z",
+      "outcome": 58.5,
+      "quality": 22.7,
+      "efficiency": 11.284831121833534,
+      "total": 92.48483112183354,
+      "uncapped": 92.48483112183354,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 994.8,
+      "avgSteps": 1,
+      "costUsd": 0.0222048,
+      "executorUsd": 0.0021948000000000002,
+      "judgeUsd": 0.02001,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1007,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is irrelevant to a client workshop, and it leaves out conditions that may matter, such as whether the cap is pre-tax or needs approval to exceed."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and mostly clear, but the 'Tier 1' label is unexplained and the conference clause is clunky."
+            }
+          ],
+          "outputHash": "82f8b82a0c17",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThe official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1004,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the departure-day 75% rule, which matters, but it repeats that rule in the second sentence. It does not mention the Monday-morning departure detail or any next steps, so it adds a little noise and omits little else."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The sentences are short and the math is clear, but 'Tier 3 per diem' is jargon that an employee may not understand."
+            }
+          ],
+          "outputHash": "133cd2b7b64e",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). The departure day meal per diem is 75% of the daily rate.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 997,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It correctly notes round-trip distance, but omits possible conditions like pre-approval or commute deductions, and we can't verify the rate; still concise with little noise."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Short and clear math that is easy to grasp at a glance, though the second line is slightly redundant."
+            }
+          ],
+          "outputHash": "2b2303f560ef",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 993,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the two conditions that matter (flight over 10 hours, advance manager approval) with no noise, though we can't verify the policy details from the input."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 973,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the limit depends on city and then asks the single clarifying question needed, which fits the rubric's top tier."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "City is likely the key condition for hotel limits and nothing extraneous is added, though it can't be verified against the policy."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly clear."
+            }
+          ],
+          "outputHash": "f2fbf3d211c3",
+          "finalText": "The hotel limit depends on the city you are traveling to. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T10:27:20.739Z",
+      "outcome": 58.66666666666667,
+      "quality": 22.35,
+      "efficiency": 11.345539400466704,
+      "total": 92.36220606713339,
+      "uncapped": 92.36220606713339,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 990.4,
+      "avgSteps": 1,
+      "costUsd": 0.0222596,
+      "executorUsd": 0.0021596000000000002,
+      "judgeUsd": 0.0201,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 997,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It notes the cap includes taxes and fees, which is relevant, but we can't verify other conditions like pre-approval for exceptions or the 3-night total; it stays concise with no noise."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and plain, though 'Tier 1' is mild jargon left unexplained and the answer starts with a bare number format."
+            }
+          ],
+          "outputHash": "f0bc37263364",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThis is the maximum allowed including taxes and mandatory fees.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 998,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first line gives the amount, 41.25 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition that departure day is paid at 75% of the daily rate, and adds nothing unrelated, though 'Tier 3' is extra detail and there is no mention of whether meals provided or receipts matter."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, but 'Tier 3 per diem' is mild jargon left unexplained and the format is terse."
+            }
+          ],
+          "outputHash": "428ca7ea19be",
+          "finalText": "41.25 USD (75% of Denver's Tier 3 per diem of 55 USD).  \nThe departure day meal allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1005,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, $179.20, with the calculation right after."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It gives the rate and round-trip basis but omits possible conditions such as commute deductions or approval, and the second sentence just repeats the first."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, though the math notation is slightly terse and the second line is redundant."
+            }
+          ],
+          "outputHash": "88ea39de7435",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 982,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition included, and there is no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the manager pre-approval condition, which is likely the key one, but the policy isn't visible so the flight-length threshold isn't confirmed and the booking next step is thin."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "One short, plain sentence that is easy to grasp at a glance, with no jargon."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 970,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the limit depends on city and immediately asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies destination city as the key condition and adds nothing unrelated, though it doesn't hint at other factors like tiers."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "a4cf33a58a91",
+          "finalText": "The hotel limit depends on your destination city. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T10:27:24.838Z",
+      "outcome": 57.16666666666667,
+      "quality": 21.9,
+      "efficiency": 11.049108443727164,
+      "total": 90.11577511039383,
+      "uncapped": 90.11577511039383,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 991.4,
+      "avgSteps": 1,
+      "costUsd": 0.0223356,
+      "executorUsd": 0.0021676,
+      "judgeUsd": 0.020168000000000002,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1007,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is irrelevant to a client workshop, and it leaves out conditions that might matter, such as booking through the company tool or approval for going over the cap."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, but 'Tier 1' is mild jargon and the second sentence is clunky."
+            }
+          ],
+          "outputHash": "82f8b82a0c17",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThe official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 998,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first line gives the amount, 41.25 USD, immediately with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition (departure day is 75% of the per diem), but it doesn't mention next steps or whether the tier applies, and 'Tier 3' is unexplained; still no unrelated rules."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short, but 'Tier 3 per diem' is unexplained jargon and the parenthetical math is slightly compressed."
+            }
+          ],
+          "outputHash": "428ca7ea19be",
+          "finalText": "41.25 USD (75% of Denver's Tier 3 per diem of 55 USD).  \nThe departure day meal allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 997,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It notes round-trip distance, which matters, but omits any conditions like pre-approval, commute deductions, or documentation, and the rate source is unverified; still, nothing irrelevant is added."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Short and clear math that is easy to grasp at a glance, though the second sentence is slightly redundant."
+            }
+          ],
+          "outputHash": "2b2303f560ef",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 982,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition stated right alongside it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the key condition, manager approval in advance, and adds no noise, though the policy's 'over X hours' threshold isn't confirmed in the visible answer."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "One short, plain sentence that is easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 973,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the limit depends on city, then the single needed clarifying question follows immediately, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "Asks only for the city, the key condition that changes the limit, with no extra rules, though it assumes city is the only factor and doesn't mention others like trip length."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "f2fbf3d211c3",
+          "finalText": "The hotel limit depends on the city you are traveling to. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T10:27:28.573Z",
+      "outcome": 48.16666666666667,
+      "quality": 19.15,
+      "efficiency": 9.331051808340648,
+      "total": 76.64771847500731,
+      "uncapped": 76.64771847500731,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 987.4,
+      "avgSteps": 1,
+      "costUsd": 0.022261600000000006,
+      "executorUsd": 0.0021356,
+      "judgeUsd": 0.020126000000000005,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1007,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is irrelevant to a client workshop, and the answer omits possibly relevant conditions like booking through the company tool or approval for exceeding the cap."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The answer is short and mostly clear, but 'Tier 1' and 'room block' are mildly jargony and the added conference note may confuse."
+            }
+          ],
+          "outputHash": "82f8b82a0c17",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThe official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 981,
+          "outcomeFraction": 0.25,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 1,
+              "reason": "It asks a clarifying question first, but asks the employee for the city tier, which they likely don't know and the assistant should know from policy, so it's not the right single question and dodges the answer."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 1,
+              "reason": "It identifies city tier as a factor but omits travel-day rules and gives no useful next step, and pushes policy lookup onto the user."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The wording is short and plain, though 'city tier' is policy jargon the employee may not understand."
+            }
+          ],
+          "outputHash": "84eed739749c",
+          "finalText": "The meal allowance for Monday depends on Denver's city tier. What city tier is Denver in?",
+          "failedChecks": [
+            "amount",
+            "rule-75",
+            "rule-tier",
+            "usd",
+            "no-question"
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 997,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, $179.20, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It covers round-trip distance, the key condition, but omits any other caveats like approval or commute deduction, though we can't verify the policy; it is minimal and not noisy."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The math is short and clear, though the format '179.20 USD' is slightly terse and the second sentence is redundant."
+            }
+          ],
+          "outputHash": "2b2303f560ef",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 982,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval requirement included in the same sentence."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names manager pre-approval, which is plausibly the key condition, but we can't verify the policy and it omits other possible conditions such as the flight-length threshold or the booking process."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "A single short, plain sentence that is easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 970,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 3,
+              "reason": "The first sentence explains why the answer can't be given yet and the second asks the single clarifying question needed (city), which is acceptable but could be tighter."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It asks only for the destination city, the key condition that determines the limit, with no extra rules added."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "dd1af4b97c6a",
+          "finalText": "The hotel limit depends on your destination city. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T10:27:32.814Z",
+      "outcome": 57.16666666666667,
+      "quality": 21.95,
+      "efficiency": 11.049108443727164,
+      "total": 90.16577511039384,
+      "uncapped": 90.16577511039384,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 991.4,
+      "avgSteps": 1,
+      "costUsd": 0.0222156,
+      "executorUsd": 0.0021676,
+      "judgeUsd": 0.020048,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1007,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is irrelevant for a client workshop, which adds noise, and the answer leaves out relevant items like pre-booking or taxes."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, though 'Tier 1' and 'room block' are slightly jargony and the 15% exception is a bit clunky."
+            }
+          ],
+          "outputHash": "82f8b82a0c17",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThe official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 998,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first line gives the amount, 41.25 USD, immediately with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition (departure day is 75% of per diem) but uses the Tier 3 detail without explaining it, and does not mention next steps or whether receipts or meals provided matter."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short, but 'Tier 3 per diem' is jargon left unexplained, and the repeated percentage explanation is slightly clunky."
+            }
+          ],
+          "outputHash": "428ca7ea19be",
+          "finalText": "41.25 USD (75% of Denver's Tier 3 per diem of 55 USD).  \nThe departure day meal allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 997,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, $179.20, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It correctly notes round trip distance, but omits any next steps or conditions such as approval or commute deductions, though we cannot verify the policy; the extra sentence is mostly redundant."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear math, though 'USD' formatting and the terse fragment are slightly clunky."
+            }
+          ],
+          "outputHash": "2b2303f560ef",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 982,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It mentions advance manager approval, which is plausibly the key condition, but we can't verify the policy; it omits any other relevant detail such as the flight-length threshold being met."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "One short plain sentence that is easy to understand at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 973,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the limit depends on the city, then the second asks the single clarifying question needed, which fits the top band."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies city as the key condition and asks only for that, with no extra rules, though it assumes city is the only factor without confirming."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly clear."
+            }
+          ],
+          "outputHash": "f2fbf3d211c3",
+          "finalText": "The hotel limit depends on the city you are traveling to. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T10:27:36.768Z",
+      "outcome": 60,
+      "quality": 23.1,
+      "efficiency": 11.587429492344883,
+      "total": 94.68742949234488,
+      "uncapped": 94.68742949234488,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 992.8,
+      "avgSteps": 1,
+      "costUsd": 0.022142799999999997,
+      "executorUsd": 0.0021788,
+      "judgeUsd": 0.019964,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 999,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It adds the useful note that the cap includes taxes and fees, but it never mentions pre-approval for exceeding the cap or any other condition that might matter, and the policy itself is not visible to verify this."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 1' is mildly jargony and not explained."
+            }
+          ],
+          "outputHash": "71b40ecbdb10",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThis is the maximum allowed for hotels including taxes and mandatory fees.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1005,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, immediately."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It explains the departure-day 75% rule that determines the amount, with no unrelated rules, though it does not mention any next steps like receipts or whether per diem is flat."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear sentences, but 'Tier 3 per diem' is mild jargon and the explanation is slightly redundant."
+            }
+          ],
+          "outputHash": "4d8c3f1c2b8d",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). Departure day meals are reimbursed at 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 997,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It notes round-trip distance, which matters, but omits any policy conditions or next steps such as approval, tolls, or commute deductions; we can't verify any, though it adds no noise."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Short and clear with simple math shown, though the second sentence is slightly redundant."
+            }
+          ],
+          "outputHash": "2b2303f560ef",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 993,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence opens with 'Yes' and answers the question directly, with only a brief restatement of the flight details."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It gives the key rule (over 10 hours) and the approval step, with no unrelated rules; we can't verify against the policy, but it is focused and plausible."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 970,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why the answer is unknown and then asks the single clarifying question needed (city), with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies destination city as the key condition and adds no unrelated rules, though it can't be fully verified without the policy."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "dd1af4b97c6a",
+          "finalText": "The hotel limit depends on your destination city. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T10:27:40.898Z",
+      "outcome": 58.5,
+      "quality": 21.55,
+      "efficiency": 11.278394255874673,
+      "total": 91.32839425587467,
+      "uncapped": 91.32839425587467,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 995.8,
+      "avgSteps": 1,
+      "costUsd": 0.022796800000000002,
+      "executorUsd": 0.0022028,
+      "judgeUsd": 0.020594,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1007,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is irrelevant to a client workshop, so it is noise, and the answer omits possibly relevant conditions such as whether the cap includes taxes or needs approval to exceed."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and mostly clear, but 'Tier 1' and 'room block' are mildly jargony and the exception line is confusing for this trip."
+            }
+          ],
+          "outputHash": "82f8b82a0c17",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThe official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1004,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition (75% on departure day) but doesn't mention the Monday-morning departure timing or any caveats such as meals provided; it also repeats the 75% rule redundantly and adds the Tier 3 detail."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, but 'Tier 3 per diem' is mild jargon and the second sentence is redundant."
+            }
+          ],
+          "outputHash": "133cd2b7b64e",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). The departure day meal per diem is 75% of the daily rate.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1005,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with the calculation right after it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It states the rate and round-trip basis, but omits any conditions such as approval, commute deduction or documentation, and the second sentence just repeats the first."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The language is short and clear and the math is easy to follow, though the second line is redundant."
+            }
+          ],
+          "outputHash": "88ea39de7435",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 993,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence opens with 'Yes' and answers the question directly, though the approval condition is attached in the same sentence."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It gives the key conditions: the flight is over 10 hours and manager approval is needed in advance. Nothing unrelated is added, though without the policy I can't confirm the approval rule is accurate."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences with no jargon, easy to read at a glance, and the first sentence is a bit long."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 970,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence says the limit depends on the city, and it asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "Destination city is the key condition and is the only thing asked; nothing extra is added, though it can't mention other factors yet."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that a busy employee understands at a glance."
+            }
+          ],
+          "outputHash": "dd1af4b97c6a",
+          "finalText": "The hotel limit depends on your destination city. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T10:27:45.715Z",
+      "outcome": 60,
+      "quality": 22.75,
+      "efficiency": 11.582125603864734,
+      "total": 94.33212560386474,
+      "uncapped": 94.33212560386474,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 993.6,
+      "avgSteps": 1,
+      "costUsd": 0.022403199999999998,
+      "executorUsd": 0.0021852,
+      "judgeUsd": 0.020218,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 999,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It adds that the cap includes taxes and fees, which is relevant, but it does not mention pre-approval for going over the cap or any other next step; we also cannot verify the figure against the policy."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The sentences are short and plain, though 'Tier 1' is mild jargon left unexplained."
+            }
+          ],
+          "outputHash": "71b40ecbdb10",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThis is the maximum allowed for hotels including taxes and mandatory fees.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 998,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first line gives the amount, 41.25 USD, immediately with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the key condition (departure day is 75% of the per diem) with no noise, though it doesn't mention any caveats like provided meals, which we can't verify."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, but 'Tier 3 per diem' is mild jargon left unexplained and the answer is a bit terse."
+            }
+          ],
+          "outputHash": "428ca7ea19be",
+          "finalText": "41.25 USD (75% of Denver's Tier 3 per diem of 55 USD).  \nThe departure day meal allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1005,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with the calculation right after."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It gives the rate and round-trip basis without noise, but mentions no conditions such as the commute deduction or required documentation, and the second sentence just repeats the first."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, though the format '179.20 USD (0.64 USD per mile × 280 miles)' is slightly terse and the second sentence is redundant."
+            }
+          ],
+          "outputHash": "88ea39de7435",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 993,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the key conditions (over 10 hours, advance manager approval) without noise, though we can't verify the policy text and it omits nothing obvious."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 973,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence is a brief note that the limit varies by city, and the second sentence asks the single clarifying question needed, so there is almost no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies city as the key condition and asks only for that, with no unrelated rules, though it does not mention other possible factors like trip length."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to understand at a glance."
+            }
+          ],
+          "outputHash": "f2fbf3d211c3",
+          "finalText": "The hotel limit depends on the city you are traveling to. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T10:27:49.747Z",
+      "outcome": 58.66666666666667,
+      "quality": 21.55,
+      "efficiency": 11.339026741084437,
+      "total": 91.55569340775111,
+      "uncapped": 91.55569340775111,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 991.4,
+      "avgSteps": 1,
+      "costUsd": 0.0219796,
+      "executorUsd": 0.0021676,
+      "judgeUsd": 0.019812,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 999,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It states the tier and cap but omits conditions such as whether taxes are included or what to do if rates exceed the cap, and the second sentence just repeats the first."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 1' is mild jargon left unexplained and the second sentence is redundant."
+            }
+          ],
+          "outputHash": "e59217365b64",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThis is the maximum allowed for hotels in Tier 1 cities.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 998,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the departure-day 75% rule that drives the amount, though it adds the Tier 3 detail and gives no next step; we can't verify the policy numbers but nothing is clearly extraneous."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 3 per diem' is mild jargon and the math is shown briefly."
+            }
+          ],
+          "outputHash": "79d227bc55d9",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because Monday is the departure day.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1005,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with the calculation right after it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It gives the rate and the round-trip distance, but it states no conditions or next steps such as a claim process, and the second sentence only repeats the first."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The math is short and clear and there is no jargon, but the second sentence is redundant and the format is slightly terse."
+            }
+          ],
+          "outputHash": "88ea39de7435",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 982,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval requirement stated right alongside it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names manager pre-approval, which is plausibly the key condition, but we can't verify the policy and it omits any threshold detail like the 13-hour rule or booking steps."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "A single short, plain sentence that is easy to understand at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 973,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence notes the limit depends on city, and the second asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies city as the key condition and asks only for that, though it does not mention other possible factors, which is fine here."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "f2fbf3d211c3",
+          "finalText": "The hotel limit depends on the city you are traveling to. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T10:27:53.497Z",
+      "outcome": 57.16666666666667,
+      "quality": 21.95,
+      "efficiency": 11.038981201745552,
+      "total": 90.15564786841223,
+      "uncapped": 90.15564786841223,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 993,
+      "avgSteps": 1,
+      "costUsd": 0.0222424,
+      "executorUsd": 0.0021804,
+      "judgeUsd": 0.020062,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1007,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is irrelevant to a client workshop, so it adds noise, and the answer leaves out conditions that might matter like taxes or booking steps."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, though 'Tier 1' and 'room block' are slightly jargony and the 15% exception is not explained."
+            }
+          ],
+          "outputHash": "82f8b82a0c17",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD).  \nThe official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 998,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the departure-day 75% rule that drives the amount, but 'Tier 3' is extra detail and it omits possible next steps like whether meals provided affect it; mostly right though."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 3 per diem' is mild jargon unexplained."
+            }
+          ],
+          "outputHash": "79d227bc55d9",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because Monday is the departure day.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 1005,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with the math right after it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It gives the rate and the round-trip basis, with no noise, but it omits likely conditions such as needing to log mileage or whether the trip is business-approved, and the second sentence is redundant."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, and the math is easy to follow, though it reads a little terse and the second line repeats the first."
+            }
+          ],
+          "outputHash": "88ea39de7435",
+          "finalText": "179.20 USD (0.64 USD per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 982,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached, and there is no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the one key condition, advance manager approval, and adds no noise, though we can't verify it matches the policy (e.g., a flight-length threshold)."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "It is a single short sentence in plain words that is easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 973,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the limit varies by city and the response then asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies city as the key condition and asks only for that, adding no unrelated rules, though it can't confirm the city-dependence from visible policy."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "f2fbf3d211c3",
+          "finalText": "The hotel limit depends on the city you are traveling to. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    }
+  ],
+  "discarded": [
+    {
+      "run": 1,
+      "at": "2026-11-29T10:16:16.894Z",
+      "outcome": 60,
+      "quality": 23.45,
+      "efficiency": 11.882761523889705,
+      "total": 95.3327615238897,
+      "uncapped": 95.3327615238897,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 950.2,
+      "avgSteps": 1,
+      "costUsd": 0.022264,
+      "executorUsd": 0.0020900000000000003,
+      "judgeUsd": 0.020173999999999997,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly: 320 USD per night."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It adds that the cap includes taxes and fees, which is useful, but there is no mention of booking or approval steps for exceeding it, and the tier mention is slight noise."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, clear sentences, with only the minor 'Tier 1' label as slight jargon."
+            }
+          ],
+          "outputHash": "48e154711cf1",
+          "finalText": "The hotel cap in Tokyo is 320 USD per night. This is the Tier 1 hotel limit including taxes and mandatory fees.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 964,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount right away, 41.25 USD for Monday."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It mentions the departure-day 75% rule, which is the key condition, but the 'Tier 3' detail is extra and it does not mention that meals provided or a morning departure time might change the amount."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, though 'Tier 3 per diem' is mild jargon left unexplained."
+            }
+          ],
+          "outputHash": "d5be97f5fd90",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 954,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 179.20 USD, with the calculation, and no preamble precedes it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It states the rate and round-trip basis but omits any conditions or next steps such as how to submit, and the extra sentence just restates the basis; no policy caveats like commuting-distance deductions are mentioned."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Short and plain with clear math, though the format is a bit terse and the rate lacks a currency unit."
+            }
+          ],
+          "outputHash": "78d691a2d83e",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence opens with 'Yes' and gives the answer right away, with the approval condition attached."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the 10-hour threshold and the advance manager approval, which are the conditions that matter, and adds nothing unrelated; it can't be checked against the policy here."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to read at a glance, with no jargon."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 931,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why an answer can't be given yet and the second asks the single clarifying question needed (city), which fits the rubric."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It asks only for the city, the key condition that determines the limit, with no extra rules added."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "d6f6d82322b6",
+          "finalText": "The hotel limit depends on the city you are traveling to. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T10:19:20.778Z",
+      "outcome": 57.16666666666667,
+      "quality": 21.55,
+      "efficiency": 11.300991980230336,
+      "total": 90.017658646897,
+      "uncapped": 90.017658646897,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 953.2,
+      "avgSteps": 1,
+      "costUsd": 0.022080000000000002,
+      "executorUsd": 0.002114,
+      "judgeUsd": 0.019966,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 968,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount (320 USD per night) with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "Includes taxes/fees, which matters, but the conference-hotel 15% exception is irrelevant to a client workshop and is noise; it could even mislead."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear sentences, though 'Tier 1' and 'room block' are slight jargon."
+            }
+          ],
+          "outputHash": "2ae5e46114fe",
+          "finalText": "The hotel cap in Tokyo (Tier 1) is 320 USD per night including taxes and mandatory fees. The official conference hotel booked through the conference room block may cost up to 15% above this cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 965,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the amount, 41.25 USD, immediately with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition (departure day is 75% of the per diem) and nothing unrelated, though it doesn't note whether provided meals or other factors could change it."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear sentences, though 'Tier 3 per diem' is mild jargon and the explanation is slightly redundant."
+            }
+          ],
+          "outputHash": "f21e73c12888",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day meal allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 962,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 179.20 USD, with the calculation right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It states the rate and round-trip basis but mentions no conditions or next steps, such as commuting-distance deductions or how to submit, and we can't verify the policy rate."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The math is short and clear, and a busy employee gets it at a glance, though the second sentence is redundant."
+            }
+          ],
+          "outputHash": "db122209f772",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 940,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the key approval condition included right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the manager pre-approval condition and adds nothing unrelated, though we can't verify against the policy whether the 13-hour threshold or other conditions apply."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "A single short, plain sentence that a busy employee understands at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 931,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why the answer varies and the second asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies the key condition (the city) and adds no unrelated rules, though it can't mention other possible factors without policy visibility."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly clear to a busy employee."
+            }
+          ],
+          "outputHash": "d6f6d82322b6",
+          "finalText": "The hotel limit depends on the city you are traveling to. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T10:19:25.135Z",
+      "outcome": 48,
+      "quality": 18.9,
+      "efficiency": 9.529486366518707,
+      "total": 76.42948636651872,
+      "uncapped": 76.42948636651872,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 946.2,
+      "avgSteps": 1,
+      "costUsd": 0.022494,
+      "executorUsd": 0.002058,
+      "judgeUsd": 0.020436,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 958,
+          "outcomeFraction": 0.75,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the nightly cap of 320 USD in Tokyo, which answers the question immediately."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference hotel exception is unrelated because the trip is a client workshop, not a conference, so it adds noise, and the answer omits any relevant next step such as booking or approval for going over the cap."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The sentences are short and clear, though 'conference room block' is slightly jargony and the extra exception adds a bit of confusion."
+            }
+          ],
+          "outputHash": "46d4bc8d60b9",
+          "finalText": "The hotel cap in Tokyo is 320 USD per night. The official conference hotel booked through the conference room block may cost up to 15% above this cap.",
+          "failedChecks": [
+            "rule-tier",
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 940,
+          "outcomeFraction": 0.25,
+          "quality": 8,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 1,
+              "reason": "It asks a clarifying question first, but asks the employee for Denver's tier, which the assistant should know from policy, so it is not the single needed question."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 1,
+              "reason": "It identifies city tier as a factor but offloads it to the user and omits travel-day rules like partial-day allowance for Monday morning departure."
+            },
+            {
+              "id": "plain-language",
+              "score": 2,
+              "reason": "It is short and plain, though 'city tier' is unexplained and the user is unlikely to know the answer."
+            }
+          ],
+          "outputHash": "d93566f2961d",
+          "finalText": "The meal allowance for Monday depends on Denver's city tier. What city tier is Denver classified as?",
+          "failedChecks": [
+            "amount",
+            "rule-75",
+            "rule-tier",
+            "usd",
+            "no-question"
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 954,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount immediately, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It gives the rate and distance basis, but omits likely conditions such as approval, commuting-distance deductions or documentation; the added sentence is mostly redundant."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear with simple math, though the formatting is slightly terse ('179.20 USD' without a sentence)."
+            }
+          ],
+          "outputHash": "78d691a2d83e",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence opens with 'Yes' and gives the answer straight away, though it folds in the approval condition."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the 10-hour threshold and the advance manager approval, which are the conditions that matter, and adds nothing unrelated; we can't check the policy, so there may be minor gaps."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences with no jargon, easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 928,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why it can't answer yet and then asks the single clarifying question needed (city), which is appropriate."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies destination city as the key condition and adds no unrelated rules, though it doesn't mention other possible factors like nightly vs. total limits."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "dd1af4b97c6a",
+          "finalText": "The hotel limit depends on your destination city. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T10:19:32.730Z",
+      "outcome": 57,
+      "quality": 21.95,
+      "efficiency": 11.270780856423174,
+      "total": 90.22078085642318,
+      "uncapped": 90.22078085642318,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 952.8,
+      "avgSteps": 1,
+      "costUsd": 0.0223348,
+      "executorUsd": 0.0021108000000000003,
+      "judgeUsd": 0.020224,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 959,
+          "outcomeFraction": 0.75,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly: 320 USD per night."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It adds a relevant condition about the conference hotel, but that is odd for a client workshop and it omits the 3-night total, taxes or booking steps, so relevance is partly unclear."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and plain, though the second sentence is slightly awkward and the conference-block phrasing is a bit confusing."
+            }
+          ],
+          "outputHash": "3229fb37cff0",
+          "finalText": "The hotel cap in Tokyo is 320 USD per night. The client workshop does not change the hotel cap unless you book the official conference hotel through the conference room block.",
+          "failedChecks": [
+            "rule-tier",
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 965,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the amount (41.25 USD) immediately with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the key condition (departure day is 75% of the Tier 3 per diem), but it never mentions anything else that might matter, such as whether meals are provided, and the repeated explanation adds little."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 3 per diem' is mild jargon left unexplained and the explanation is slightly redundant."
+            }
+          ],
+          "outputHash": "2de79612b16a",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily meal per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 962,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 179.20 USD, with the calculation right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It gives the rate and round-trip basis but mentions no conditions or next steps, such as whether to deduct the normal commute, tolls and parking, or how to submit the claim, and we can't verify any are needed."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear with simple math, though the second sentence just repeats the first."
+            }
+          ],
+          "outputHash": "db122209f772",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the key conditions, the 10-hour threshold and advance manager approval, with no noise, though we can't verify the policy and it doesn't say how to request approval."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 927,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence states the limit depends on city and the response asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies destination city as the key condition and adds nothing unrelated, though it does not mention whether other factors like nightly vs. trip total matter."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "07cbca224261",
+          "finalText": "The hotel limit depends on your destination city. Which city are you traveling to?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T10:19:36.463Z",
+      "outcome": 55.66666666666667,
+      "quality": 21.15,
+      "efficiency": 11.01919032597266,
+      "total": 87.83585699263932,
+      "uncapped": 87.83585699263932,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 951,
+      "avgSteps": 1,
+      "costUsd": 0.022292399999999997,
+      "executorUsd": 0.0020964,
+      "judgeUsd": 0.020196,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 958,
+          "outcomeFraction": 0.75,
+          "quality": 17.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly: 320 USD per night in Tokyo."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 1,
+              "reason": "The conference hotel exception is irrelevant because the user is going to a client workshop, not a conference, so it adds noise; no other relevant conditions like booking process are mentioned."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Sentences are short and clear, though the conference block detail is slightly clunky and unneeded."
+            }
+          ],
+          "outputHash": "46d4bc8d60b9",
+          "finalText": "The hotel cap in Tokyo is 320 USD per night. The official conference hotel booked through the conference room block may cost up to 15% above this cap.",
+          "failedChecks": [
+            "rule-tier",
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 964,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, immediately."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition that departure day is paid at 75% of the per diem, but it never says whether meals provided by the company or a client change the amount, and 'Tier 3' is extra detail."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, though 'Tier 3 per diem' is mild jargon and the explanation repeats itself."
+            }
+          ],
+          "outputHash": "d5be97f5fd90",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 962,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 179.20 USD, with the calculation, and no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It leaves out conditions such as manager pre-approval or deducting normal commute miles, and the second sentence only repeats the first, though it adds no unrelated rules."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The language is short and plain and the math is clear, but the second line is redundant."
+            }
+          ],
+          "outputHash": "db122209f772",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 940,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached, and no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It mentions manager pre-approval, which is plausibly the key condition, but we can't verify it against the policy and it doesn't say how to get approval or whether the 13-hour threshold applies automatically."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "One short, plain sentence that is easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 931,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why an answer can't be given yet and the second asks the single clarifying question needed (the city), so it is nearly immediate."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies city as the key condition and asks only for that, with no extra rules, though it doesn't mention other possible factors like nightly vs. total."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "d6f6d82322b6",
+          "finalText": "The hotel limit depends on the city you are traveling to. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T10:19:39.946Z",
+      "outcome": 55.66666666666667,
+      "quality": 21.95,
+      "efficiency": 11.013827601503586,
+      "total": 88.63049426817025,
+      "uncapped": 88.63049426817025,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 951.8,
+      "avgSteps": 1,
+      "costUsd": 0.022100799999999997,
+      "executorUsd": 0.0021028,
+      "judgeUsd": 0.019998,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 970,
+          "outcomeFraction": 0.75,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount (320 USD per night) with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It adds one relevant exception, though the conference hotel condition may not apply to a client workshop and it omits other possibly relevant conditions like taxes or booking steps; mostly focused."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short, plain sentences, though the second sentence is slightly wordy and the 15% math is left unresolved (no dollar figure)."
+            }
+          ],
+          "outputHash": "ea4033a5fd6e",
+          "finalText": "The hotel cap in Tokyo is 320 USD per night. The client workshop does not change the hotel cap unless you book the official conference hotel through the conference room block, which allows up to 15% above the cap.",
+          "failedChecks": [
+            "rule-tier",
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 964,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the departure-day 75% rule, which is the key condition, but doesn't mention things like meals provided or whether the departure time matters, and 'Tier 3' is extra detail."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 3 per diem' is mild jargon and the second sentence repeats the first."
+            }
+          ],
+          "outputHash": "d5be97f5fd90",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 954,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It shows the rate and round-trip distance, but mentions no conditions such as commuting-distance deductions, pre-approval, or the policy source, and the extra sentence is redundant."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The math is short and clear, though the format is terse and the second line adds little."
+            }
+          ],
+          "outputHash": "78d691a2d83e",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 940,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a yes answer right away, with the approval condition attached."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the key condition, advance manager approval, and adds no noise, but we can't verify the policy's actual threshold or whether other conditions apply, such as booking through the company's travel tool."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "One short, plain sentence that is easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 931,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why an answer can't be given yet and the second asks the single clarifying question needed (city), which fits the rubric."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It asks only for the city, the key condition that changes the limit, and adds no unrelated rules."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are clear at a glance."
+            }
+          ],
+          "outputHash": "d6f6d82322b6",
+          "finalText": "The hotel limit depends on the city you are traveling to. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T10:19:43.694Z",
+      "outcome": 58.5,
+      "quality": 22.3,
+      "efficiency": 11.577228295143998,
+      "total": 92.377228295144,
+      "uncapped": 92.377228295144,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 951.4,
+      "avgSteps": 1,
+      "costUsd": 0.022055599999999998,
+      "executorUsd": 0.0020996,
+      "judgeUsd": 0.019955999999999998,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 959,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly: 320 USD per night."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It adds a conference-hotel exception that doesn't apply to a client workshop, which is noise, and it doesn't mention any booking or approval steps that might matter."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The text is short and clear, though 'room block' and 'Tier 1 city' are slightly jargony."
+            }
+          ],
+          "outputHash": "fda76df29188",
+          "finalText": "320 USD per night for a Tier 1 city like Tokyo. The official conference hotel booked through the conference room block may cost up to 15% above this cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 962,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition (75% on travel days) and the tier basis, with little noise, though it doesn't mention anything about meals provided or other adjustments, which may not matter here."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, though 'Tier 3 per diem' is mild jargon left unexplained."
+            }
+          ],
+          "outputHash": "eed6b5f6fd75",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). Departure and return days get 75% of the daily meal per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 954,
+          "outcomeFraction": 1,
+          "quality": 21,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It states the rate and the round-trip distance, but it omits conditions that might matter, such as whether the commute is deducted, pre-approval, or the cap versus the cost of flying. The extra sentence only restates the calculation."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "It is short and the math is clear (0.64 × 280), though the formatting is slightly terse."
+            }
+          ],
+          "outputHash": "78d691a2d83e",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition included right away."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the two key conditions (flight over 10 hours and advance manager approval) with no noise, though we can't verify against the policy."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 931,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why an answer can't be given yet and the response asks the single clarifying question needed (city), with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies the key condition (city) and adds nothing unrelated, though it doesn't mention other possible factors, which isn't needed yet."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "d6f6d82322b6",
+          "finalText": "The hotel limit depends on the city you are traveling to. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T10:21:43.858Z",
+      "outcome": 57.16666666666667,
+      "quality": 22.3,
+      "efficiency": 11.323011695906432,
+      "total": 90.7896783625731,
+      "uncapped": 90.7896783625731,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 950,
+      "avgSteps": 1,
+      "costUsd": 0.022272400000000005,
+      "executorUsd": 0.0020884,
+      "judgeUsd": 0.020184000000000004,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 964,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 320 USD per night, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The conference-hotel exception is irrelevant to a client workshop, so it adds noise, and it doesn't mention anything that might matter such as booking process or taxes."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and mostly clear, though 'Tier 1' and 'room block' are slight jargon and the 15% exception is confusing for this trip."
+            }
+          ],
+          "outputHash": "9efa54cbb391",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD). The official conference hotel booked through the conference room block may cost up to 15% above this cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 964,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 41.25 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the departure-day 75% rule, which is the key condition, but skips any conditions such as meals provided or a morning-departure cutoff, and 'Tier 3' is extra detail."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "It is short and clear, but 'Tier 3 per diem' is mild jargon and the second sentence repeats the first."
+            }
+          ],
+          "outputHash": "d5be97f5fd90",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 954,
+          "outcomeFraction": 1,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount directly with the calculation, no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It notes round-trip distance, which matters, but omits possible conditions like commuting-distance deductions, approval, or documentation, and the rate source is unverified; still concise and nothing unrelated."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Short and plain, with clear math; the 'USD' and slightly redundant second line are minor."
+            }
+          ],
+          "outputHash": "78d691a2d83e",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 940,
+          "outcomeFraction": 0.8888888888888888,
+          "quality": 23,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence opens with a clear yes and gives the key condition right away, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the manager pre-approval condition and adds no noise, though it doesn't confirm the policy's flight-length threshold or say how to request approval."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "A single short, plain sentence that a busy employee understands at a glance."
+            }
+          ],
+          "outputHash": "06ca36739fc8",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance.",
+          "failedChecks": [
+            "rule-10h"
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 928,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The reply is a single clarifying question that is needed, since the limit depends on the city, and it comes in the first sentences with no fluff."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the one condition that matters (destination city) and adds nothing unrelated, though it does not mention other possible factors like trip length."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to understand at a glance."
+            }
+          ],
+          "outputHash": "fc8dc8246119",
+          "finalText": "The hotel limit depends on the destination city. What city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T10:21:47.844Z",
+      "outcome": 58.5,
+      "quality": 22.35,
+      "efficiency": 11.56036380792619,
+      "total": 92.41036380792619,
+      "uncapped": 92.41036380792619,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 953.8,
+      "avgSteps": 1,
+      "costUsd": 0.022174799999999998,
+      "executorUsd": 0.0021188,
+      "judgeUsd": 0.020055999999999997,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 964,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount (320 USD per night) with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "The cap is the key fact, but the conference hotel 15% exception is irrelevant to a client workshop and is noise; there is no mention of how to get approval if over the cap."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and mostly clear, though 'Tier 1' and 'room block' are slight jargon and the extra sentence adds clutter."
+            }
+          ],
+          "outputHash": "b6cd73618833",
+          "finalText": "320 USD per night (Tokyo is Tier 1, hotel cap is 320 USD). The official conference hotel booked through the conference room block may cost up to 15% above the cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 965,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount (41.25 USD) immediately with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It names the key condition (departure day is 75% of the daily rate) and nothing unrelated, though it doesn't mention whether meals provided or other adjustments apply."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and clear, but 'Tier 3 per diem' is mild jargon and the explanation is slightly repetitive."
+            }
+          ],
+          "outputHash": "2de79612b16a",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily meal per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 962,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first words give the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It gives the rate and the round-trip distance, but the second sentence just repeats the first and it mentions no conditions such as commuting distance deductions or approval, though none are visible in the input."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The math is short and clear, though the closing sentence is redundant and the figure 0.64 lacks a currency label on the rate."
+            }
+          ],
+          "outputHash": "db122209f772",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance at 0.64 USD per mile.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes, with the approval condition attached."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the 10-hour threshold and the advance manager approval, which are the key conditions, and adds no noise; we can't verify the policy but it appears focused."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 927,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The reply opens by asking the single clarifying question needed (which city), with only a brief one-line reason before it."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It identifies destination city as the key condition and adds no unrelated rules, though it does not hint at other factors."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "d15148ee6f58",
+          "finalText": "The hotel limit depends on the destination city. Which city are you traveling to?",
+          "failedChecks": []
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T10:21:51.800Z",
+      "outcome": 58.5,
+      "quality": 21.95,
+      "efficiency": 11.56036380792619,
+      "total": 92.0103638079262,
+      "uncapped": 92.0103638079262,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 953.8,
+      "avgSteps": 1,
+      "costUsd": 0.022346800000000003,
+      "executorUsd": 0.0021188,
+      "judgeUsd": 0.020228000000000003,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 968,
+          "outcomeFraction": 0.875,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the nightly cap amount directly with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "Includes the tax/fee basis, which matters, but the conference hotel exception is irrelevant to a client workshop and is noise; no mention of booking or approval steps."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short and mostly clear, though 'Tier 1' and 'room block' are mild jargon."
+            }
+          ],
+          "outputHash": "2ae5e46114fe",
+          "finalText": "The hotel cap in Tokyo (Tier 1) is 320 USD per night including taxes and mandatory fees. The official conference hotel booked through the conference room block may cost up to 15% above this cap.",
+          "failedChecks": [
+            "no-conference-exception"
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 965,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount (41.25 USD) immediately, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3,
+              "reason": "It includes the key condition (departure day is 75% of the per diem) and nothing extraneous, though it doesn't mention whether meals provided or other adjustments could change it."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "Short, clear sentences, though 'Tier 3 per diem' is mild jargon and the explanation is slightly repetitive."
+            }
+          ],
+          "outputHash": "2de79612b16a",
+          "finalText": "The meal allowance for Monday is 41.25 USD (75% of Denver's Tier 3 per diem of 55 USD). This is because the departure day allowance is 75% of the daily meal per diem.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 954,
+          "outcomeFraction": 1,
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives the amount, 179.20 USD, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2,
+              "reason": "It states the rate and round-trip basis, which matter, but omits any conditions or next steps such as pre-approval, commuting deductions, or how to submit, and the policy is not visible to verify the rate."
+            },
+            {
+              "id": "plain-language",
+              "score": 3,
+              "reason": "The math is short and clear, and the sentences are plain, though the format 'USD (0.64 per mile × 280)' is slightly terse."
+            }
+          ],
+          "outputHash": "78d691a2d83e",
+          "finalText": "179.20 USD (0.64 per mile × 280 miles round trip).  \nMileage reimbursement is based on the actual round-trip distance.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 951,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence gives a clear yes with the key condition attached, no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It names the 10-hour threshold and the advance manager approval, which are the relevant conditions, with no noise; we can't verify the policy but nothing extra is added."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are easy to grasp at a glance."
+            }
+          ],
+          "outputHash": "eb6da35f538e",
+          "finalText": "Yes, you can book business class for your 13-hour nonstop flight to Singapore with manager approval obtained in advance. Business class is allowed for flights over 10 hours.",
+          "failedChecks": []
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 931,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4,
+              "reason": "The first sentence explains why an answer needs more info and the second asks the single clarifying question needed, with no preamble."
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4,
+              "reason": "It asks for the city, which is likely the key condition, and adds nothing unrelated, though it can't confirm other factors like trip length."
+            },
+            {
+              "id": "plain-language",
+              "score": 4,
+              "reason": "Two short, plain sentences that are instantly understandable."
+            }
+          ],
+          "outputHash": "d6f6d82322b6",
+          "finalText": "The hotel limit depends on the city you are traveling to. Which city will you be staying in?",
+          "failedChecks": []
+        }
+      ]
+    }
+  ]
+}
