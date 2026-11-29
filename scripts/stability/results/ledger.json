@@ -1,0 +1,1100 @@
+[
+  {
+    "at": "2026-11-29T09:52:26.151Z",
+    "phase": "smoke",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.007421199999999999,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T09:52:56.295Z",
+    "phase": "smoke",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.030023999999999995,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:08.880Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 1,
+    "usd": 0.025020399999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:08.951Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.0251164,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:09.374Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.0222156,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:13.270Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 2,
+    "usd": 0.0252124,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:13.365Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 2,
+    "usd": 0.02497,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:14.426Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 2,
+    "usd": 0.0223804,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:17.680Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 3,
+    "usd": 0.025698,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:17.774Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 3,
+    "usd": 0.0249372,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:18.308Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 3,
+    "usd": 0.0214808,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:21.337Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 4,
+    "usd": 0.0249428,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:21.832Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 4,
+    "usd": 0.025109199999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:22.235Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 4,
+    "usd": 0.0228448,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:25.132Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 5,
+    "usd": 0.0250312,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:25.754Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 5,
+    "usd": 0.0254756,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:27.033Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 5,
+    "usd": 0.022006,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:29.195Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 6,
+    "usd": 0.0248028,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:29.812Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 6,
+    "usd": 0.0249112,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:30.777Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 6,
+    "usd": 0.022157999999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:33.801Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 7,
+    "usd": 0.0248032,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:33.817Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 7,
+    "usd": 0.0251592,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:34.688Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 7,
+    "usd": 0.022114,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:37.934Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 8,
+    "usd": 0.0254568,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:38.798Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 8,
+    "usd": 0.0219776,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:39.197Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 8,
+    "usd": 0.025345200000000005,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:41.880Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 9,
+    "usd": 0.0252784,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:42.677Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 9,
+    "usd": 0.022086,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:43.251Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 9,
+    "usd": 0.025708400000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:46.871Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 10,
+    "usd": 0.02198,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:47.353Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 10,
+    "usd": 0.026063199999999995,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:47.758Z",
+    "phase": "full",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 10,
+    "usd": 0.0248332,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:49.476Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.020648,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:50.047Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.024078000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:50.421Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 1,
+    "usd": 0.025252,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:52.268Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 2,
+    "usd": 0.020908,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:52.580Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 2,
+    "usd": 0.024498,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:53.017Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 2,
+    "usd": 0.024632,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:55.153Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 3,
+    "usd": 0.020768000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:55.285Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 3,
+    "usd": 0.024357999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:55.822Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 3,
+    "usd": 0.024412000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:57.883Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 4,
+    "usd": 0.023908,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:58.155Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 4,
+    "usd": 0.020668000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:53:58.500Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 4,
+    "usd": 0.024472,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:00.422Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 5,
+    "usd": 0.024208,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:00.935Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 5,
+    "usd": 0.020408000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:01.235Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 5,
+    "usd": 0.023992,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:03.120Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 6,
+    "usd": 0.024318000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:03.901Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 6,
+    "usd": 0.020738,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:03.936Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 6,
+    "usd": 0.024502000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:06.058Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 7,
+    "usd": 0.024028,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:06.575Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 7,
+    "usd": 0.024772000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:06.740Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 7,
+    "usd": 0.020618,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:08.940Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 8,
+    "usd": 0.024088000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:09.293Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 8,
+    "usd": 0.020408000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:09.403Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 8,
+    "usd": 0.024162000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:11.732Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 9,
+    "usd": 0.024008,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:12.260Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 9,
+    "usd": 0.020578,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:13.131Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 9,
+    "usd": 0.024392000000000004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:14.289Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "strong",
+    "run": 10,
+    "usd": 0.024028,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:15.004Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "strong",
+    "run": 10,
+    "usd": 0.020597999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:16.069Z",
+    "phase": "judge-only",
+    "slug": "calm-down-the-customer",
+    "config": "mediocre",
+    "run": 10,
+    "usd": 0.024042,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:18.519Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 1,
+    "usd": 0.0224224,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:22.948Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 2,
+    "usd": 0.0221016,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:24.390Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 2,
+    "usd": 0.029363999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:26.946Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 1,
+    "usd": 0.031417600000000004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:27.794Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 3,
+    "usd": 0.0223788,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:32.119Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 3,
+    "usd": 0.0301316,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:32.471Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 4,
+    "usd": 0.021953599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:35.679Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 2,
+    "usd": 0.0319188,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:54:47.773934Z",
+    "phase": "full",
+    "slug": "(interrupted)",
+    "config": "3 in-flight units killed to fix the budget guard; worst-case estimate 3 x 0.032",
+    "run": 0,
+    "usd": 0.096,
+    "ok": false
+  },
+  {
+    "at": "2026-11-29T09:55:08.045Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 5,
+    "usd": 0.022105200000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:10.977Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 4,
+    "usd": 0.0292288,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:12.543Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 3,
+    "usd": 0.0319772,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:12.566Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 6,
+    "usd": 0.0222816,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:17.054Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 7,
+    "usd": 0.021818,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:19.295Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 5,
+    "usd": 0.029051600000000004,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:21.231Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 8,
+    "usd": 0.022230800000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:21.466Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 4,
+    "usd": 0.0322712,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:25.518Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 9,
+    "usd": 0.0218912,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:27.284Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 6,
+    "usd": 0.029546799999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:29.695Z",
+    "phase": "full",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 10,
+    "usd": 0.022132,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:30.328Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 5,
+    "usd": 0.0322232,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:32.731Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 1,
+    "usd": 0.02154,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:35.371Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 7,
+    "usd": 0.029547599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:35.578Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 2,
+    "usd": 0.020489999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:38.310Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 3,
+    "usd": 0.02055,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:41.071Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 6,
+    "usd": 0.0324264,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:41.123Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 4,
+    "usd": 0.02118,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:43.877Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 5,
+    "usd": 0.02111,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:44.252Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 8,
+    "usd": 0.0291152,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:47.010Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 6,
+    "usd": 0.0207,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:49.808Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 7,
+    "usd": 0.020790000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:50.366Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 7,
+    "usd": 0.0321288,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:51.714Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 9,
+    "usd": 0.029179599999999997,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:52.497Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 8,
+    "usd": 0.021169999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:55.264Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 9,
+    "usd": 0.02083,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:57.904Z",
+    "phase": "judge-only",
+    "slug": "travel-policy-assistant",
+    "config": "mediocre",
+    "run": 10,
+    "usd": 0.02082,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:55:59.704Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 10,
+    "usd": 0.029141999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:01.011Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 8,
+    "usd": 0.0315484,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:01.974Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 1,
+    "usd": 0.022656000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:05.148Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 2,
+    "usd": 0.022426,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:07.640Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 3,
+    "usd": 0.022706,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:09.671Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 9,
+    "usd": 0.031458,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:10.239Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 4,
+    "usd": 0.022486,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:12.443Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 5,
+    "usd": 0.022356,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:15.044Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 6,
+    "usd": 0.022226,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:17.894Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 7,
+    "usd": 0.022466000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:18.470Z",
+    "phase": "full",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 10,
+    "usd": 0.032472799999999996,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:20.358Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 8,
+    "usd": 0.022026,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:20.994Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 1,
+    "usd": 0.024412,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:22.682Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 9,
+    "usd": 0.022206,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:23.518Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 2,
+    "usd": 0.024071999999999996,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:25.100Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "strong",
+    "run": 10,
+    "usd": 0.022236,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:26.035Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 3,
+    "usd": 0.025012,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:28.620Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 4,
+    "usd": 0.024592,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:31.240Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 5,
+    "usd": 0.024522000000000002,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:34.654Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 6,
+    "usd": 0.023902000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:37.192Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 7,
+    "usd": 0.024672000000000003,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:39.710Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 8,
+    "usd": 0.024822,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:43.786Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 9,
+    "usd": 0.024531999999999998,
+    "ok": true
+  },
+  {
+    "at": "2026-11-29T09:56:46.337Z",
+    "phase": "judge-only",
+    "slug": "refund-triage",
+    "config": "mediocre",
+    "run": 10,
+    "usd": 0.024342000000000003,
+    "ok": true
+  }
+]

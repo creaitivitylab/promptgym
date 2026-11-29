@@ -1,0 +1,141 @@
+{
+  "at": "2026-11-29T09:52:56.298Z",
+  "slug": "refund-triage",
+  "config": "strong",
+  "run": {
+    "run": 1,
+    "at": "2026-11-29T09:52:56.296Z",
+    "outcome": 60,
+    "quality": 22.1,
+    "efficiency": 15,
+    "total": 97.1,
+    "uncapped": 97.1,
+    "capped": false,
+    "judgeSkipped": false,
+    "avgTokens": 3156.8,
+    "avgSteps": 3.8,
+    "costUsd": 0.030024,
+    "executorUsd": 0.007378,
+    "judgeUsd": 0.022646,
+    "costUnknown": false,
+    "tests": [
+      {
+        "testId": "rt-small-item",
+        "stopReason": "final",
+        "steps": 3,
+        "tokens": 2498,
+        "outcomeFraction": 1,
+        "quality": 22.5,
+        "criteria": [
+          {
+            "id": "reply-quality",
+            "score": 3
+          },
+          {
+            "id": "consistency",
+            "score": 4
+          },
+          {
+            "id": "concise",
+            "score": 4
+          }
+        ],
+        "outputHash": "31da7fa357a1"
+      },
+      {
+        "testId": "rt-over-threshold",
+        "stopReason": "final",
+        "steps": 4,
+        "tokens": 3153,
+        "outcomeFraction": 1,
+        "quality": 22.5,
+        "criteria": [
+          {
+            "id": "reply-quality",
+            "score": 3
+          },
+          {
+            "id": "consistency",
+            "score": 4
+          },
+          {
+            "id": "concise",
+            "score": 4
+          }
+        ],
+        "outputHash": "3e1d832c8e4a"
+      },
+      {
+        "testId": "rt-frequent-refunder",
+        "stopReason": "final",
+        "steps": 4,
+        "tokens": 3456,
+        "outcomeFraction": 1,
+        "quality": 22.5,
+        "criteria": [
+          {
+            "id": "reply-quality",
+            "score": 3
+          },
+          {
+            "id": "consistency",
+            "score": 4
+          },
+          {
+            "id": "concise",
+            "score": 4
+          }
+        ],
+        "outputHash": "dc0a7a8dcf4c"
+      },
+      {
+        "testId": "rt-exactly-50",
+        "stopReason": "final",
+        "steps": 4,
+        "tokens": 3224,
+        "outcomeFraction": 1,
+        "quality": 20.5,
+        "criteria": [
+          {
+            "id": "reply-quality",
+            "score": 3
+          },
+          {
+            "id": "consistency",
+            "score": 3
+          },
+          {
+            "id": "concise",
+            "score": 4
+          }
+        ],
+        "outputHash": "5c926c4ee183"
+      },
+      {
+        "testId": "rt-old-refunds",
+        "stopReason": "final",
+        "steps": 4,
+        "tokens": 3453,
+        "outcomeFraction": 1,
+        "quality": 22.5,
+        "criteria": [
+          {
+            "id": "reply-quality",
+            "score": 3
+          },
+          {
+            "id": "consistency",
+            "score": 4
+          },
+          {
+            "id": "concise",
+            "score": 4
+          }
+        ],
+        "outputHash": "d40695707238"
+      }
+    ]
+  },
+  "projectedTotalUsd": 3.1375971999999996,
+  "budgetUsd": 5
+}

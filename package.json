@@ -11,7 +11,9 @@
     "score": "tsx --conditions=react-server --env-file=.env.local scripts/score.ts",
     "gate": "tsx --conditions=react-server --env-file=.env.local scripts/gate.ts",
     "rls:check": "tsx --env-file=.env.local scripts/rls-check.ts",
-    "attempt:smoke": "tsx --conditions=react-server --env-file=.env.local scripts/attempt-smoke.ts"
+    "attempt:smoke": "tsx --conditions=react-server --env-file=.env.local scripts/attempt-smoke.ts",
+    "stability:run": "tsx --conditions=react-server --env-file=.env.local scripts/stability/run.ts",
+    "stability:report": "tsx --conditions=react-server scripts/stability/analyze.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

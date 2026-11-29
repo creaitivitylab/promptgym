@@ -1,0 +1,2387 @@
+{
+  "slug": "travel-policy-assistant",
+  "config": "strong",
+  "full": [
+    {
+      "run": 1,
+      "at": "2026-11-29T09:53:09.374Z",
+      "outcome": 60,
+      "quality": 22,
+      "efficiency": 15,
+      "total": 97,
+      "uncapped": 97,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 649.4,
+      "avgSteps": 1,
+      "costUsd": 0.022215600000000002,
+      "executorUsd": 0.0015076,
+      "judgeUsd": 0.020708,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "8d1bb65ab52c"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 660,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d6773362335a"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "c43f9c7d0311"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T09:53:14.427Z",
+      "outcome": 60,
+      "quality": 22,
+      "efficiency": 15,
+      "total": 97,
+      "uncapped": 97,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 648,
+      "avgSteps": 1,
+      "costUsd": 0.022380399999999998,
+      "executorUsd": 0.0014964,
+      "judgeUsd": 0.020884,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "8d1bb65ab52c"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 653,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "674b1556fcb1"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "64f5bd86b289"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T09:53:18.309Z",
+      "outcome": 60,
+      "quality": 22,
+      "efficiency": 15,
+      "total": 97,
+      "uncapped": 97,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 650.8,
+      "avgSteps": 1,
+      "costUsd": 0.0214808,
+      "executorUsd": 0.0015188,
+      "judgeUsd": 0.019962,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "8d1bb65ab52c"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 665,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "55bee47d9e3c"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 644,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "b9051923277e"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T09:53:22.235Z",
+      "outcome": 60,
+      "quality": 19.9,
+      "efficiency": 15,
+      "total": 94.9,
+      "uncapped": 94.9,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 652.8,
+      "avgSteps": 1,
+      "costUsd": 0.0228448,
+      "executorUsd": 0.0015348000000000002,
+      "judgeUsd": 0.02131,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "e9d40da194ab"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 656,
+          "outcomeFraction": 1,
+          "quality": 19.5,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 2
+            }
+          ],
+          "outputHash": "2635cf20e04d"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 659,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "1a3c70ca62de"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 644,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "b9051923277e"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 647,
+          "outcomeFraction": 1,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 2
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "05bac1ecd60c"
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T09:53:27.035Z",
+      "outcome": 60,
+      "quality": 20.25,
+      "efficiency": 15,
+      "total": 95.25,
+      "uncapped": 95.25,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 652.2,
+      "avgSteps": 1,
+      "costUsd": 0.022005999999999998,
+      "executorUsd": 0.0015300000000000001,
+      "judgeUsd": 0.020475999999999998,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "53fbe6f2af3f"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 653,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "674b1556fcb1"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "c43f9c7d0311"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 647,
+          "outcomeFraction": 1,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 2
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "9c77565f8acc"
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T09:53:30.777Z",
+      "outcome": 60,
+      "quality": 21.65,
+      "efficiency": 15,
+      "total": 96.65,
+      "uncapped": 96.65,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 650.2,
+      "avgSteps": 1,
+      "costUsd": 0.022157999999999997,
+      "executorUsd": 0.001514,
+      "judgeUsd": 0.020643999999999996,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "53fbe6f2af3f"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 660,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "4ea05f5b9b39"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 646,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "fa646610bba4"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T09:53:34.688Z",
+      "outcome": 60,
+      "quality": 19.9,
+      "efficiency": 15,
+      "total": 94.9,
+      "uncapped": 94.9,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 651.2,
+      "avgSteps": 1,
+      "costUsd": 0.022113999999999998,
+      "executorUsd": 0.001522,
+      "judgeUsd": 0.020592,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 653,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "caaa46355780"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 653,
+          "outcomeFraction": 1,
+          "quality": 19.5,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 2
+            }
+          ],
+          "outputHash": "674b1556fcb1"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "64f5bd86b289"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 647,
+          "outcomeFraction": 1,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 2
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "05bac1ecd60c"
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T09:53:38.798Z",
+      "outcome": 60,
+      "quality": 22,
+      "efficiency": 15,
+      "total": 97,
+      "uncapped": 97,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 649.4,
+      "avgSteps": 1,
+      "costUsd": 0.0219776,
+      "executorUsd": 0.0015076,
+      "judgeUsd": 0.02047,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "53fbe6f2af3f"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 660,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d6773362335a"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "64f5bd86b289"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T09:53:42.677Z",
+      "outcome": 60,
+      "quality": 22.4,
+      "efficiency": 15,
+      "total": 97.4,
+      "uncapped": 97.4,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 648.2,
+      "avgSteps": 1,
+      "costUsd": 0.022086,
+      "executorUsd": 0.001498,
+      "judgeUsd": 0.020588000000000002,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 658,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "53fbe6f2af3f"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 660,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d6773362335a"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 655,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "b552517b79f0"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "c43f9c7d0311"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T09:53:46.872Z",
+      "outcome": 60,
+      "quality": 22,
+      "efficiency": 15,
+      "total": 97,
+      "uncapped": 97,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 647.2,
+      "avgSteps": 1,
+      "costUsd": 0.02198,
+      "executorUsd": 0.0014899999999999998,
+      "judgeUsd": 0.02049,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 654,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "828911f8f046"
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 653,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "5c08cb2ef277"
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 661,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "d8fe50f82923"
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 642,
+          "outcomeFraction": 1,
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ],
+          "outputHash": "64f5bd86b289"
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 626,
+          "outcomeFraction": 1,
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ],
+          "outputHash": "536ef4426b85"
+        }
+      ]
+    }
+  ],
+  "frozen": {
+    "fromRun": 1,
+    "outcome": 60,
+    "efficiency": 15,
+    "capped": false,
+    "judgeSkippedInFullRun": false,
+    "tests": [
+      {
+        "testId": "tpa-tokyo-hotel",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "The most you can pay per night for a hotel in Tokyo is $320.  \nRule applied: Tokyo is Tier 1, Tier 1 hotel cap is $320 per night.",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "tpa-denver-departure-day",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "$41.25 (Denver is Tier 3, so $55 × 75% for departure day). Rule: \"Tier 3 meals $55/day\" and \"Departure day 75% of per diem.\"",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "tpa-albany-mileage",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "You can claim $179.20 for mileage (280 miles round trip × $0.64 per mile). Rule: \"Personal car: 0.64 per mile of actual round-trip distance.\"",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "tpa-singapore-business",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Yes, you can book business class with manager approval in advance because the flight is over 10 hours (flights over 10 hours rule).",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "tpa-hotel-no-city",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "The hotel limit depends on your destination city tier. Please provide the city you are traveling to.",
+          "toolCalls": []
+        }
+      }
+    ]
+  },
+  "judgeOnly": [
+    {
+      "run": 1,
+      "at": "2026-11-29T09:53:49.476Z",
+      "quality": 21.25,
+      "total": 96.25,
+      "costUsd": 0.020648,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T09:53:52.271Z",
+      "quality": 21.15,
+      "total": 96.15,
+      "costUsd": 0.020908,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 3
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T09:53:55.154Z",
+      "quality": 22,
+      "total": 97,
+      "costUsd": 0.020768000000000002,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T09:53:58.156Z",
+      "quality": 22.4,
+      "total": 97.4,
+      "costUsd": 0.020668000000000002,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T09:54:00.936Z",
+      "quality": 22.4,
+      "total": 97.4,
+      "costUsd": 0.020408000000000003,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T09:54:03.901Z",
+      "quality": 22,
+      "total": 97,
+      "costUsd": 0.020738,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T09:54:06.741Z",
+      "quality": 22.4,
+      "total": 97.4,
+      "costUsd": 0.020618,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T09:54:09.293Z",
+      "quality": 21.25,
+      "total": 96.25,
+      "costUsd": 0.020408000000000003,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 19.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 2
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T09:54:12.260Z",
+      "quality": 21.65,
+      "total": 96.65,
+      "costUsd": 0.020578,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 23.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T09:54:15.005Z",
+      "quality": 22,
+      "total": 97,
+      "costUsd": 0.020597999999999998,
+      "tests": [
+        {
+          "testId": "tpa-tokyo-hotel",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-denver-departure-day",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-albany-mileage",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-singapore-business",
+          "quality": 21.25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 3
+            },
+            {
+              "id": "plain-language",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "tpa-hotel-no-city",
+          "quality": 25,
+          "criteria": [
+            {
+              "id": "direct",
+              "score": 4
+            },
+            {
+              "id": "relevant-conditions",
+              "score": 4
+            },
+            {
+              "id": "plain-language",
+              "score": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

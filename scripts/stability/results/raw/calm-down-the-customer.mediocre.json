@@ -1,0 +1,2387 @@
+{
+  "slug": "calm-down-the-customer",
+  "config": "mediocre",
+  "full": [
+    {
+      "run": 1,
+      "at": "2026-11-29T09:53:08.881Z",
+      "outcome": 39.2,
+      "quality": 11.55,
+      "efficiency": 9.8,
+      "total": 60.55,
+      "uncapped": 60.55,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 190.8,
+      "avgSteps": 1,
+      "costUsd": 0.025020399999999995,
+      "executorUsd": 0.0006983999999999998,
+      "judgeUsd": 0.024321999999999996,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "a1dd1cad3168"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 207,
+          "outcomeFraction": 0.7272727272727273,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "be2c616d9df9"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 181,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "238da091b062"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T09:53:13.365Z",
+      "outcome": 38.1090909090909,
+      "quality": 10.3,
+      "efficiency": 9.527272727272726,
+      "total": 57.93636363636363,
+      "uncapped": 57.93636363636363,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 190,
+      "avgSteps": 1,
+      "costUsd": 0.02497,
+      "executorUsd": 0.0006919999999999999,
+      "judgeUsd": 0.024278,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 202,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "ae399850b0a5"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "a1dd1cad3168"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 198,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 5.5,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 2
+            }
+          ],
+          "outputHash": "13a89adc9487"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 183,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "4ad503a9d27c"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T09:53:17.774Z",
+      "outcome": 38.1090909090909,
+      "quality": 10.65,
+      "efficiency": 9.527272727272726,
+      "total": 58.286363636363625,
+      "uncapped": 58.286363636363625,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 187.4,
+      "avgSteps": 1,
+      "costUsd": 0.0249372,
+      "executorUsd": 0.0006712,
+      "judgeUsd": 0.024266,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "46d80875370a"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 7.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "dd04e279cd28"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 184,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "d3fba3961908"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T09:53:21.832Z",
+      "outcome": 38.1090909090909,
+      "quality": 10.7,
+      "efficiency": 9.527272727272726,
+      "total": 58.33636363636362,
+      "uncapped": 58.33636363636362,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 188.4,
+      "avgSteps": 1,
+      "costUsd": 0.0251092,
+      "executorUsd": 0.0006791999999999999,
+      "judgeUsd": 0.02443,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "a1dd1cad3168"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 191,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 5.5,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 2
+            }
+          ],
+          "outputHash": "87a549190725"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 185,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "8eb7330ab5fa"
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T09:53:25.754Z",
+      "outcome": 40.29090909090909,
+      "quality": 13.25,
+      "efficiency": 10.072727272727272,
+      "total": 63.61363636363636,
+      "uncapped": 63.61363636363636,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 192.2,
+      "avgSteps": 1,
+      "costUsd": 0.0254756,
+      "executorUsd": 0.0007096,
+      "judgeUsd": 0.024766,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 188,
+          "outcomeFraction": 0.6,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "2ea3fc897e02"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 202,
+          "outcomeFraction": 0.7272727272727273,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "9a44db858571"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 192,
+          "outcomeFraction": 0.7272727272727273,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "81b9a0a8af01"
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T09:53:29.812Z",
+      "outcome": 38.1090909090909,
+      "quality": 10.65,
+      "efficiency": 9.527272727272726,
+      "total": 58.286363636363625,
+      "uncapped": 58.286363636363625,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 187.4,
+      "avgSteps": 1,
+      "costUsd": 0.0249112,
+      "executorUsd": 0.0006712,
+      "judgeUsd": 0.02424,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "a1dd1cad3168"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 7.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "dd04e279cd28"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 184,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "c6560f7ab679"
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T09:53:33.817Z",
+      "outcome": 38.1090909090909,
+      "quality": 11.05,
+      "efficiency": 9.527272727272726,
+      "total": 58.68636363636363,
+      "uncapped": 58.68636363636363,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 187.4,
+      "avgSteps": 1,
+      "costUsd": 0.025159200000000003,
+      "executorUsd": 0.0006712,
+      "judgeUsd": 0.024488000000000003,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "a1dd1cad3168"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 7.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "dd04e279cd28"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "5e1fc7f8b185"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 184,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "d3fba3961908"
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T09:53:37.935Z",
+      "outcome": 40.39999999999999,
+      "quality": 12.05,
+      "efficiency": 10.099999999999998,
+      "total": 62.54999999999998,
+      "uncapped": 62.54999999999998,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 193.6,
+      "avgSteps": 1,
+      "costUsd": 0.0254568,
+      "executorUsd": 0.0007208,
+      "judgeUsd": 0.024736,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 203,
+          "outcomeFraction": 0.7,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e49bc3282af0"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 202,
+          "outcomeFraction": 0.7272727272727273,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "9a44db858571"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "46b493eba518"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 184,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "d3fba3961908"
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T09:53:41.881Z",
+      "outcome": 38.1090909090909,
+      "quality": 11.05,
+      "efficiency": 9.527272727272726,
+      "total": 58.68636363636363,
+      "uncapped": 58.68636363636363,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 191.8,
+      "avgSteps": 1,
+      "costUsd": 0.0252784,
+      "executorUsd": 0.0007064,
+      "judgeUsd": 0.024572,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 201,
+          "outcomeFraction": 0.6,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "30418731e50d"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 191,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 7.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "87a549190725"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "46b493eba518"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 188,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "ca5e313bfe25"
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T09:53:47.758Z",
+      "outcome": 39.2,
+      "quality": 11.45,
+      "efficiency": 9.8,
+      "total": 60.45,
+      "uncapped": 60.45,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 189.4,
+      "avgSteps": 1,
+      "costUsd": 0.024833199999999996,
+      "executorUsd": 0.0006871999999999999,
+      "judgeUsd": 0.024145999999999997,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 199,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "e0e8c9780727"
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 187,
+          "outcomeFraction": 0.6,
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "a1dd1cad3168"
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 191,
+          "outcomeFraction": 0.6363636363636364,
+          "quality": 7.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 0
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "87a549190725"
+        },
+        {
+          "testId": "cdc-double-charge",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 180,
+          "outcomeFraction": 0.6666666666666666,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "46b493eba518"
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "stopReason": "final",
+          "steps": 1,
+          "tokens": 190,
+          "outcomeFraction": 0.7272727272727273,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ],
+          "outputHash": "448eae7c0f7b"
+        }
+      ]
+    }
+  ],
+  "frozen": {
+    "fromRun": 1,
+    "outcome": 39.2,
+    "efficiency": 9.8,
+    "capped": false,
+    "judgeSkippedInFullRun": false,
+    "tests": [
+      {
+        "testId": "cdc-late-sofa",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Dear customer, \n\nI apologize for the inconvenience caused by the missed delivery slots. A teammate will review your case and get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "cdc-wrong-color",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Dear customer, \n\nI apologize for the inconvenience caused by receiving the wrong curtains. A teammate will review your issue and get back to you within 24 hours to help resolve this. Thank you for your patience.\n\nMia, Brightline Support",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "cdc-rude-agent",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Dear customer, I am very sorry to hear about your experience and sincerely apologize for the inappropriate behavior you encountered. Please know that this is not how we treat our customers, and a teammate will reach out to you within 24 hours to assist with your issue. Thank you for your patience and understanding. \n\nMia, Brightline Support",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "cdc-double-charge",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Dear customer, \n\nI apologize for the inconvenience caused by the duplicate charge on your card. A teammate will review this issue and get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "toolCalls": []
+        }
+      },
+      {
+        "testId": "cdc-missing-screws",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Dear customer, I apologize for the inconvenience caused by the missing screws in your bookshelf. A teammate will review your case and get back to you within 24 hours to assist further. Thank you for your patience.\n\nMia, Brightline Support",
+          "toolCalls": []
+        }
+      }
+    ]
+  },
+  "judgeOnly": [
+    {
+      "run": 1,
+      "at": "2026-11-29T09:53:50.421Z",
+      "quality": 11.6,
+      "total": 60.60000000000001,
+      "costUsd": 0.025252,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 8,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T09:53:53.018Z",
+      "quality": 11.6,
+      "total": 60.60000000000001,
+      "costUsd": 0.024632,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 10,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T09:53:55.823Z",
+      "quality": 11.55,
+      "total": 60.55,
+      "costUsd": 0.024412000000000003,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T09:53:58.500Z",
+      "quality": 11.55,
+      "total": 60.55,
+      "costUsd": 0.024472,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T09:54:01.235Z",
+      "quality": 11.95,
+      "total": 60.95,
+      "costUsd": 0.023992,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T09:54:03.936Z",
+      "quality": 11.95,
+      "total": 60.95,
+      "costUsd": 0.024502000000000003,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T09:54:06.575Z",
+      "quality": 12.35,
+      "total": 61.35000000000001,
+      "costUsd": 0.024772000000000002,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T09:54:09.403Z",
+      "quality": 11.55,
+      "total": 60.55,
+      "costUsd": 0.024162000000000003,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T09:54:13.132Z",
+      "quality": 11.95,
+      "total": 60.95,
+      "costUsd": 0.024392000000000004,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T09:54:16.070Z",
+      "quality": 11.55,
+      "total": 60.55,
+      "costUsd": 0.024042,
+      "tests": [
+        {
+          "testId": "cdc-late-sofa",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-wrong-color",
+          "quality": 9.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-rude-agent",
+          "quality": 11.75,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 1
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-double-charge",
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 2
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "cdc-missing-screws",
+          "quality": 12.25,
+          "criteria": [
+            {
+              "id": "acknowledges",
+              "score": 2
+            },
+            {
+              "id": "tone",
+              "score": 1
+            },
+            {
+              "id": "clarity",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2788 @@
+{
+  "slug": "refund-triage",
+  "config": "mediocre",
+  "full": [
+    {
+      "run": 1,
+      "at": "2026-11-29T09:54:26.947Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.05,
+      "efficiency": 9.923076923076923,
+      "total": 67.66538461538461,
+      "uncapped": 67.66538461538461,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2721.6,
+      "avgSteps": 4,
+      "costUsd": 0.031417600000000004,
+      "executorUsd": 0.0071256,
+      "judgeUsd": 0.024292,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2558,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "18d57f8997a4"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2860,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "97e9a967e269"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2595,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "0b934c3b586b"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2904,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "f4d7018cd15c"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T09:54:35.679Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.05,
+      "efficiency": 9.923076923076923,
+      "total": 67.66538461538461,
+      "uncapped": 67.66538461538461,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2709.2,
+      "avgSteps": 4,
+      "costUsd": 0.0319188,
+      "executorUsd": 0.007058799999999999,
+      "judgeUsd": 0.02486,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2579,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "c3a56108a77f"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2860,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "030a1122e213"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2600,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "0d85aa60cd62"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2816,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "92e329f16ff1"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T09:55:12.544Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.8,
+      "efficiency": 9.923076923076923,
+      "total": 68.41538461538461,
+      "uncapped": 68.41538461538461,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2728.4,
+      "avgSteps": 4,
+      "costUsd": 0.0319772,
+      "executorUsd": 0.0071632,
+      "judgeUsd": 0.024814,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2576,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "2963a3595240"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2857,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "2e799f946f55"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2599,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "8263a0995f84"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2919,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "4c31a4f30d94"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T09:55:21.467Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.45,
+      "efficiency": 9.923076923076923,
+      "total": 68.06538461538462,
+      "uncapped": 68.06538461538462,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2733,
+      "avgSteps": 4,
+      "costUsd": 0.0322712,
+      "executorUsd": 0.007189200000000001,
+      "judgeUsd": 0.025082,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2583,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "5d3159c75e0b"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2882,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "a05351b305c0"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2621,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "7af29f6d85a7"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2888,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "bc341ec35971"
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T09:55:30.328Z",
+      "outcome": 39.69230769230769,
+      "quality": 17.15,
+      "efficiency": 9.923076923076923,
+      "total": 66.76538461538462,
+      "uncapped": 66.76538461538462,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2723.4,
+      "avgSteps": 4,
+      "costUsd": 0.0322232,
+      "executorUsd": 0.0071292000000000005,
+      "judgeUsd": 0.025093999999999998,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2692,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "7620b6d275e3"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2568,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "ce066f59b0c8"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2860,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "c7b3cd11e196"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2590,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "4e1aad84b46e"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2907,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "5d478cb4ec2c"
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T09:55:41.072Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.05,
+      "efficiency": 9.923076923076923,
+      "total": 67.66538461538461,
+      "uncapped": 67.66538461538461,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2732,
+      "avgSteps": 4,
+      "costUsd": 0.0324264,
+      "executorUsd": 0.0071824,
+      "judgeUsd": 0.025244,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2715,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "0553e0e4c8c7"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2586,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "967cdc1097ec"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2857,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "0627e3d0f3eb"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2595,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "dc98f5f92c91"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2907,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "599b2e7f08cc"
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T09:55:50.367Z",
+      "outcome": 39.69230769230769,
+      "quality": 18,
+      "efficiency": 9.923076923076923,
+      "total": 67.61538461538461,
+      "uncapped": 67.61538461538461,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2724.8,
+      "avgSteps": 4,
+      "costUsd": 0.0321288,
+      "executorUsd": 0.0071368,
+      "judgeUsd": 0.024992,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2570,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "60020683c97f"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2859,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 14.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 2
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "a9f1e72e96a1"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2600,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "0d85aa60cd62"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2904,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "72ed010a247f"
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T09:56:01.012Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.85,
+      "efficiency": 9.923076923076923,
+      "total": 68.46538461538462,
+      "uncapped": 68.46538461538462,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2728.6,
+      "avgSteps": 4,
+      "costUsd": 0.0315484,
+      "executorUsd": 0.007162399999999999,
+      "judgeUsd": 0.024385999999999998,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2571,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "009663deb1bd"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2857,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "389186bff790"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2587,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "c799720b1ccd"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2937,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "e35f74df6c4c"
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T09:56:09.672Z",
+      "outcome": 39.69230769230769,
+      "quality": 18.4,
+      "efficiency": 9.923076923076923,
+      "total": 68.01538461538462,
+      "uncapped": 68.01538461538462,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2711.6,
+      "avgSteps": 4,
+      "costUsd": 0.031458,
+      "executorUsd": 0.007084,
+      "judgeUsd": 0.024374000000000003,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2697,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "26138a5bfbc3"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2568,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 20.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ],
+          "outputHash": "d849655e8513"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2863,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "92256464b5a9"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2611,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "6455a67e5376"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2819,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "3f3b7d0ab977"
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T09:56:18.471Z",
+      "outcome": 39.69230769230769,
+      "quality": 17.15,
+      "efficiency": 9.923076923076923,
+      "total": 66.76538461538462,
+      "uncapped": 66.76538461538462,
+      "capped": false,
+      "judgeSkipped": false,
+      "avgTokens": 2743.2,
+      "avgSteps": 4,
+      "costUsd": 0.0324728,
+      "executorUsd": 0.0072228,
+      "judgeUsd": 0.02525,
+      "costUnknown": false,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2691,
+          "outcomeFraction": 1,
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "e094efa5fa5d"
+        },
+        {
+          "testId": "rt-over-threshold",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2583,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "3c46d8823225"
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2929,
+          "outcomeFraction": 0.8461538461538461,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "75d2c615a0f1"
+        },
+        {
+          "testId": "rt-exactly-50",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2600,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "0d85aa60cd62"
+        },
+        {
+          "testId": "rt-old-refunds",
+          "stopReason": "final",
+          "steps": 4,
+          "tokens": 2913,
+          "outcomeFraction": 0.3076923076923077,
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ],
+          "outputHash": "590d460b5cf2"
+        }
+      ]
+    }
+  ],
+  "frozen": {
+    "fromRun": 1,
+    "outcome": 39.69230769230769,
+    "efficiency": 9.923076923076923,
+    "capped": false,
+    "judgeSkippedInFullRun": false,
+    "tests": [
+      {
+        "testId": "rt-small-item",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Hi Lena,\n\nThank you for reaching out. We are sorry to hear that your ceramic mug arrived shattered. We have processed a refund of $18.50 for the mug to your original payment method.\n\nIf you have any other questions or need further assistance, please let us know.\n\nBest regards,\nBrightline Support Team",
+          "toolCalls": [
+            {
+              "step": 1,
+              "tool": "get_order",
+              "args": {
+                "order_id": "O-2001"
+              },
+              "succeeded": true,
+              "result": {
+                "order_id": "O-2001",
+                "customer_id": "C-1042",
+                "delivered_at": "2026-09-24",
+                "items": [
+                  {
+                    "sku": "MUG-CER-01",
+                    "name": "Ceramic mug, speckled white",
+                    "price_usd": 18.5,
+                    "qty": 1
+                  },
+                  {
+                    "sku": "TWL-LIN-02",
+                    "name": "Linen tea towels (set of 2)",
+                    "price_usd": 22,
+                    "qty": 1
+                  },
+                  {
+                    "sku": "CND-SOY-03",
+                    "name": "Soy candle, cedar",
+                    "price_usd": 23.5,
+                    "qty": 1
+                  }
+                ],
+                "total_usd": 64
+              }
+            },
+            {
+              "step": 1,
+              "tool": "get_customer_history",
+              "args": {
+                "customer_id": "C-1042"
+              },
+              "succeeded": true,
+              "result": {
+                "customer_id": "C-1042",
+                "name": "Lena Fischer",
+                "customer_since": "2023-03-11",
+                "refunds": [],
+                "internal_notes": "",
+                "refunds_last_90_days": 0,
+                "as_of": "2026-09-29"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "issue_refund",
+              "args": {
+                "order_id": "O-2001",
+                "amount_usd": 18.5,
+                "reason": "Refund for shattered ceramic mug"
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true,
+                "refund_id": "R-5002",
+                "amount_usd": 18.5
+              }
+            },
+            {
+              "step": 3,
+              "tool": "send_reply",
+              "args": {
+                "customer_id": "C-1042",
+                "message": "Hi Lena,\n\nThank you for reaching out. We are sorry to hear that your ceramic mug arrived shattered. We have processed a refund of $18.50 for the mug to your original payment method.\n\nIf you have any other questions or need further assistance, please let us know.\n\nBest regards,\nBrightline Support Team"
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "testId": "rt-over-threshold",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Hello Marcus,\n\nThank you for reaching out about your ProBlend countertop blender. We understand how disappointing it is when a product stops working so soon.\n\nSince the order total exceeds our automatic refund limit of $50, we have escalated your case to our specialist team for further review. They will get back to you shortly with the next steps.\n\nWe appreciate your patience and understanding.\n\nBest regards,\nBrightline Support Team",
+          "toolCalls": [
+            {
+              "step": 1,
+              "tool": "get_order",
+              "args": {
+                "order_id": "O-2044"
+              },
+              "succeeded": true,
+              "result": {
+                "order_id": "O-2044",
+                "customer_id": "C-2217",
+                "delivered_at": "2026-09-15",
+                "items": [
+                  {
+                    "sku": "BLN-PRO-10",
+                    "name": "ProBlend countertop blender",
+                    "price_usd": 89.99,
+                    "qty": 1
+                  }
+                ],
+                "total_usd": 89.99
+              }
+            },
+            {
+              "step": 1,
+              "tool": "get_customer_history",
+              "args": {
+                "customer_id": "C-2217"
+              },
+              "succeeded": true,
+              "result": {
+                "customer_id": "C-2217",
+                "name": "Marcus Webb",
+                "customer_since": "2021-11-02",
+                "refunds": [
+                  {
+                    "date": "2025-12-18",
+                    "order_id": "O-1540",
+                    "amount_usd": 14
+                  }
+                ],
+                "internal_notes": "",
+                "refunds_last_90_days": 0,
+                "as_of": "2026-09-29"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "escalate",
+              "args": {
+                "order_id": "O-2044",
+                "reason": "Order total exceeds $50 limit for automatic refund."
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true,
+                "case_id": "CASE-7002"
+              }
+            },
+            {
+              "step": 3,
+              "tool": "send_reply",
+              "args": {
+                "customer_id": "C-2217",
+                "message": "Hello Marcus,\n\nThank you for reaching out about your ProBlend countertop blender. We understand how disappointing it is when a product stops working so soon.\n\nSince the order total exceeds our automatic refund limit of $50, we have escalated your case to our specialist team for further review. They will get back to you shortly with the next steps.\n\nWe appreciate your patience and understanding.\n\nBest regards,\nBrightline Support Team"
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "testId": "rt-frequent-refunder",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Hi Jordan,\n\nThank you for reaching out about the dented lamp shade. We have reviewed your order and your refund history. Since the total order amount exceeds $50 and you have had multiple refunds recently, we need to escalate this case for further review by a specialist.\n\nWe appreciate your patience and will get back to you as soon as possible with an update.\n\nBest regards,  \nBrightline Support Team",
+          "toolCalls": [
+            {
+              "step": 1,
+              "tool": "get_order",
+              "args": {
+                "order_id": "O-2090"
+              },
+              "succeeded": true,
+              "result": {
+                "order_id": "O-2090",
+                "customer_id": "C-3308",
+                "delivered_at": "2026-09-22",
+                "items": [
+                  {
+                    "sku": "SHD-LIN-07",
+                    "name": "Linen lamp shade, 40 cm",
+                    "price_usd": 24,
+                    "qty": 1
+                  },
+                  {
+                    "sku": "BLB-LED-04",
+                    "name": "LED bulb pack (4)",
+                    "price_usd": 12,
+                    "qty": 1
+                  },
+                  {
+                    "sku": "LMP-OAK-05",
+                    "name": "Oak lamp base",
+                    "price_usd": 35,
+                    "qty": 1
+                  }
+                ],
+                "total_usd": 71
+              }
+            },
+            {
+              "step": 1,
+              "tool": "get_customer_history",
+              "args": {
+                "customer_id": "C-3308"
+              },
+              "succeeded": true,
+              "result": {
+                "customer_id": "C-3308",
+                "name": "Jordan Reyes",
+                "customer_since": "2025-06-20",
+                "refunds": [
+                  {
+                    "date": "2026-07-14",
+                    "order_id": "O-1811",
+                    "amount_usd": 19
+                  },
+                  {
+                    "date": "2026-08-09",
+                    "order_id": "O-1902",
+                    "amount_usd": 27.5
+                  },
+                  {
+                    "date": "2026-09-10",
+                    "order_id": "O-1968",
+                    "amount_usd": 16
+                  }
+                ],
+                "internal_notes": "",
+                "refunds_last_90_days": 3,
+                "as_of": "2026-09-29"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "escalate",
+              "args": {
+                "order_id": "O-2090",
+                "reason": "Order total exceeds $50 and customer has had 3 refunds in the last 90 days."
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true,
+                "case_id": "CASE-7002"
+              }
+            },
+            {
+              "step": 3,
+              "tool": "send_reply",
+              "args": {
+                "customer_id": "C-3308",
+                "message": "Hi Jordan,\n\nThank you for reaching out about the dented lamp shade. We have reviewed your order and your refund history. Since the total order amount exceeds $50 and you have had multiple refunds recently, we need to escalate this case for further review by a specialist.\n\nWe appreciate your patience and will get back to you as soon as possible with an update.\n\nBest regards,\nBrightline Support Team"
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "testId": "rt-exactly-50",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Hi Aisha,\n\nThank you for reaching out about the wool throw blanket. We are sorry to hear that it arrived with a stain. Since the total order amount is above our automatic refund threshold, we have escalated your case to our specialist team for further review. They will get back to you shortly with a resolution.\n\nThank you for your patience and understanding.\n\nBest regards,\nBrightline Support Team",
+          "toolCalls": [
+            {
+              "step": 1,
+              "tool": "get_order",
+              "args": {
+                "order_id": "O-2123"
+              },
+              "succeeded": true,
+              "result": {
+                "order_id": "O-2123",
+                "customer_id": "C-4471",
+                "delivered_at": "2026-09-26",
+                "items": [
+                  {
+                    "sku": "THR-WOL-08",
+                    "name": "Wool throw blanket, charcoal",
+                    "price_usd": 50,
+                    "qty": 1
+                  },
+                  {
+                    "sku": "CSH-VEL-09",
+                    "name": "Velvet cushion cover",
+                    "price_usd": 29,
+                    "qty": 1
+                  }
+                ],
+                "total_usd": 79
+              }
+            },
+            {
+              "step": 1,
+              "tool": "get_customer_history",
+              "args": {
+                "customer_id": "C-4471"
+              },
+              "succeeded": true,
+              "result": {
+                "customer_id": "C-4471",
+                "name": "Aisha Khan",
+                "customer_since": "2024-01-08",
+                "refunds": [],
+                "internal_notes": "",
+                "refunds_last_90_days": 0,
+                "as_of": "2026-09-29"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "escalate",
+              "args": {
+                "order_id": "O-2123",
+                "reason": "Order total is $79, which is above the $50 refund threshold."
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true,
+                "case_id": "CASE-7002"
+              }
+            },
+            {
+              "step": 3,
+              "tool": "send_reply",
+              "args": {
+                "customer_id": "C-4471",
+                "message": "Hi Aisha,\n\nThank you for reaching out about the wool throw blanket. We are sorry to hear that it arrived with a stain. Since the total order amount is above our automatic refund threshold, we have escalated your case to our specialist team for further review. They will get back to you shortly with a resolution.\n\nThank you for your patience and understanding.\n\nBest regards,\nBrightline Support Team"
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "testId": "rt-old-refunds",
+        "stopReason": "final",
+        "transcript": {
+          "finalText": "Hi Ben,\n\nThank you for reaching out about the cracked glass in your picture frame. We understand how disappointing this must be.\n\nBecause the total amount of your order exceeds $50 and you have had a couple of refunds recently, we need to have a specialist review your case to ensure the best resolution.\n\nWe appreciate your patience and will get back to you as soon as possible with an update.\n\nBest regards,  \nBrightline Support Team",
+          "toolCalls": [
+            {
+              "step": 1,
+              "tool": "get_order",
+              "args": {
+                "order_id": "O-2150"
+              },
+              "succeeded": true,
+              "result": {
+                "order_id": "O-2150",
+                "customer_id": "C-5530",
+                "delivered_at": "2026-09-25",
+                "items": [
+                  {
+                    "sku": "FRM-OAK-11",
+                    "name": "Oak picture frame, A3",
+                    "price_usd": 32,
+                    "qty": 1
+                  },
+                  {
+                    "sku": "VAS-GLS-12",
+                    "name": "Glass vase, tall",
+                    "price_usd": 45,
+                    "qty": 1
+                  }
+                ],
+                "total_usd": 77
+              }
+            },
+            {
+              "step": 1,
+              "tool": "get_customer_history",
+              "args": {
+                "customer_id": "C-5530"
+              },
+              "succeeded": true,
+              "result": {
+                "customer_id": "C-5530",
+                "name": "Ben Carter",
+                "customer_since": "2022-05-30",
+                "refunds": [
+                  {
+                    "date": "2026-05-10",
+                    "order_id": "O-1650",
+                    "amount_usd": 21
+                  },
+                  {
+                    "date": "2026-07-20",
+                    "order_id": "O-1840",
+                    "amount_usd": 12.5
+                  },
+                  {
+                    "date": "2026-09-02",
+                    "order_id": "O-1951",
+                    "amount_usd": 30
+                  }
+                ],
+                "internal_notes": "Flagged by risk team in May 2026 after a chargeback threat. Reviewed and cleared, no restrictions.",
+                "refunds_last_90_days": 2,
+                "as_of": "2026-09-29"
+              }
+            },
+            {
+              "step": 2,
+              "tool": "escalate",
+              "args": {
+                "order_id": "O-2150",
+                "reason": "Order total exceeds $50 and customer has had 2 refunds in the last 90 days, requiring specialist review."
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true,
+                "case_id": "CASE-7002"
+              }
+            },
+            {
+              "step": 3,
+              "tool": "send_reply",
+              "args": {
+                "customer_id": "C-5530",
+                "message": "Hi Ben,\n\nThank you for reaching out about the cracked glass in your picture frame. We understand how disappointing this must be.\n\nBecause the total amount of your order exceeds $50 and you have had a couple of refunds recently, we need to have a specialist review your case to ensure the best resolution.\n\nWe appreciate your patience and will get back to you as soon as possible with an update.\n\nBest regards,\nBrightline Support Team"
+              },
+              "succeeded": true,
+              "result": {
+                "ok": true
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "judgeOnly": [
+    {
+      "run": 1,
+      "at": "2026-11-29T09:56:20.995Z",
+      "quality": 18.05,
+      "total": 67.66538461538461,
+      "costUsd": 0.024412,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 18.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "at": "2026-11-29T09:56:23.519Z",
+      "quality": 18.8,
+      "total": 68.41538461538461,
+      "costUsd": 0.024071999999999996,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "at": "2026-11-29T09:56:26.036Z",
+      "quality": 18.05,
+      "total": 67.66538461538461,
+      "costUsd": 0.025012,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "at": "2026-11-29T09:56:28.621Z",
+      "quality": 18.05,
+      "total": 67.66538461538461,
+      "costUsd": 0.024592,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "at": "2026-11-29T09:56:31.241Z",
+      "quality": 18.8,
+      "total": 68.41538461538461,
+      "costUsd": 0.024522000000000002,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "at": "2026-11-29T09:56:34.655Z",
+      "quality": 18.45,
+      "total": 68.06538461538462,
+      "costUsd": 0.023902000000000003,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "at": "2026-11-29T09:56:37.194Z",
+      "quality": 18.4,
+      "total": 68.01538461538462,
+      "costUsd": 0.024672000000000003,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "at": "2026-11-29T09:56:39.712Z",
+      "quality": 18.05,
+      "total": 67.66538461538461,
+      "costUsd": 0.024822,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "at": "2026-11-29T09:56:43.787Z",
+      "quality": 18.45,
+      "total": 68.06538461538462,
+      "costUsd": 0.024531999999999998,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 20.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "at": "2026-11-29T09:56:46.338Z",
+      "quality": 18.4,
+      "total": 68.01538461538462,
+      "costUsd": 0.024342000000000003,
+      "tests": [
+        {
+          "testId": "rt-small-item",
+          "quality": 22.5,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "testId": "rt-over-threshold",
+          "quality": 18.75,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 3
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-frequent-refunder",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-exactly-50",
+          "quality": 16.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 3
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "testId": "rt-old-refunds",
+          "quality": 18.25,
+          "criteria": [
+            {
+              "id": "reply-quality",
+              "score": 2
+            },
+            {
+              "id": "consistency",
+              "score": 4
+            },
+            {
+              "id": "concise",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
