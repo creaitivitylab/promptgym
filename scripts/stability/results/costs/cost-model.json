@@ -1,0 +1,257 @@
+{
+  "fetchDate": "2026-11-29",
+  "assumptions": {
+    "rankedPerMonth": 4,
+    "runsPerRanked": 3,
+    "practicePerMonth": 20,
+    "freeDailyCap": 3,
+    "daysPerMonth": 30,
+    "challengeMix": "equal share of the 3 challenges",
+    "toolCallOverheadTokens": 10,
+    "messageOverheadTokens": 8,
+    "stripePct": 0.029,
+    "stripeFixedUsd": 0.3,
+    "proUsage": "same as an active player (4 ranked + 20 practice per month), practice always judged",
+    "players": [
+      100,
+      1000
+    ],
+    "freePlayersForBreakEven": 1000,
+    "proPrices": [
+      5,
+      8
+    ]
+  },
+  "perChallenge": [
+    {
+      "slug": "calm-down-the-customer",
+      "n": 40,
+      "sources": [
+        "A1 mediocre",
+        "A1 strong",
+        "A1b strongA",
+        "A1b strongB"
+      ],
+      "judgedShare": 1,
+      "total": {
+        "mean": 0.025083889999999998,
+        "max": 0.026063199999999998
+      },
+      "exec": {
+        "mean": 0.0010749399999999997,
+        "max": 0.0015084
+      },
+      "judge": {
+        "mean": 0.024008950000000008,
+        "max": 0.024821999999999997
+      },
+      "tokPerTest": 357.67999999999995,
+      "tokPerTestMax": 586,
+      "steps": 1,
+      "inPerTest": 299.24999999999994,
+      "outPerTest": 58.43,
+      "execListPerAttempt": 0.0010659399999999996,
+      "cachingDiscount": -0.008443251965401632,
+      "judgeIn": 539.1,
+      "judgeOut": 372.3589999999998,
+      "judgePerCall": 0.0048017899999999985
+    },
+    {
+      "slug": "travel-policy-assistant",
+      "n": 40,
+      "sources": [
+        "A1 mediocre",
+        "A1 strong",
+        "A1b strongA",
+        "A1b strongB"
+      ],
+      "judgedShare": 1,
+      "total": {
+        "mean": 0.022152860000000003,
+        "max": 0.0228448
+      },
+      "exec": {
+        "mean": 0.00162606,
+        "max": 0.0022028
+      },
+      "judge": {
+        "mean": 0.020526799999999994,
+        "max": 0.02131
+      },
+      "tokPerTest": 875.6400000000006,
+      "tokPerTestMax": 1302,
+      "steps": 1,
+      "inPerTest": 840.2900000000005,
+      "outPerTest": 35.35,
+      "execListPerAttempt": 0.001963380000000001,
+      "cachingDiscount": 0.17180576353023913,
+      "judgeIn": 404.3,
+      "judgeOut": 329.676,
+      "judgePerCall": 0.00410536
+    },
+    {
+      "slug": "refund-triage",
+      "n": 40,
+      "sources": [
+        "A1 mediocre",
+        "A1 strong",
+        "A1b strongA",
+        "A1b strongB"
+      ],
+      "judgedShare": 1,
+      "total": {
+        "mean": 0.030115060000000006,
+        "max": 0.0324728
+      },
+      "exec": {
+        "mean": 0.007316659999999997,
+        "max": 0.008485999999999999
+      },
+      "judge": {
+        "mean": 0.0227984,
+        "max": 0.02525
+      },
+      "tokPerTest": 3242.4549999999995,
+      "tokPerTestMax": 4218,
+      "steps": 3.944999999999999,
+      "inPerTest": 3024.0549999999994,
+      "outPerTest": 218.4,
+      "execListPerAttempt": 0.007795309999999999,
+      "cachingDiscount": 0.06140230471911978,
+      "judgeIn": 584.2,
+      "judgeOut": 339.12799999999993,
+      "judgePerCall": 0.004559679999999999
+    }
+  ],
+  "unit": {
+    "attemptFull": 0.02578393666666667,
+    "attemptExec": 0.003339219999999999,
+    "attemptJudge": 0.022444716666666666,
+    "execTokens": {
+      "in": 6939.325,
+      "out": 520.3000000000001
+    }
+  },
+  "scenarios": [
+    {
+      "id": "base",
+      "label": "Baseline (gpt-4.1-mini, judge on every attempt)",
+      "exec": 0.003339219999999999,
+      "judgedPractice": true,
+      "capped": false,
+      "executorModel": "openai/gpt-4.1-mini",
+      "perPlayer": 0.8250859733333333,
+      "ranked": 0.07735181,
+      "practice": 0.025783936666666667,
+      "worstFree": null,
+      "proUsage": 0.8250859733333333,
+      "pro5": 222,
+      "pro8": 125
+    },
+    {
+      "id": "a",
+      "label": "a. Practice without judge",
+      "exec": 0.003339219999999999,
+      "judgedPractice": false,
+      "capped": false,
+      "executorModel": "openai/gpt-4.1-mini",
+      "perPlayer": 0.37619163999999994,
+      "ranked": 0.07735181,
+      "practice": 0.003339219999999999,
+      "worstFree": null,
+      "proUsage": 0.8250859733333333,
+      "pro5": 101,
+      "pro8": 57
+    },
+    {
+      "id": "b:openai/gpt-4.1-nano",
+      "label": "b. Executor openai/gpt-4.1-nano",
+      "exec": 0.0009020524999999999,
+      "judgedPractice": true,
+      "capped": false,
+      "executorModel": "openai/gpt-4.1-nano",
+      "perPlayer": 0.7470966133333333,
+      "ranked": 0.0700403075,
+      "practice": 0.023346769166666666,
+      "worstFree": null,
+      "proUsage": 0.7470966133333333,
+      "pro5": 197,
+      "pro8": 112
+    },
+    {
+      "id": "b:google/gemini-2.5-flash-lite",
+      "label": "b. Executor google/gemini-2.5-flash-lite",
+      "exec": 0.0009020524999999999,
+      "judgedPractice": true,
+      "capped": false,
+      "executorModel": "google/gemini-2.5-flash-lite",
+      "perPlayer": 0.7470966133333333,
+      "ranked": 0.0700403075,
+      "practice": 0.023346769166666666,
+      "worstFree": null,
+      "proUsage": 0.7470966133333333,
+      "pro5": 197,
+      "pro8": 112
+    },
+    {
+      "id": "b:mistralai/mistral-small-3.2-24b-instruct",
+      "label": "b. Executor mistralai/mistral-small-3.2-24b-instruct",
+      "exec": 0.0006245093749999999,
+      "judgedPractice": true,
+      "capped": false,
+      "executorModel": "mistralai/mistral-small-3.2-24b-instruct",
+      "perPlayer": 0.7382152333333333,
+      "ranked": 0.06920767812499999,
+      "practice": 0.023069226041666665,
+      "worstFree": null,
+      "proUsage": 0.7382152333333333,
+      "pro5": 194,
+      "pro8": 110
+    },
+    {
+      "id": "b:deepseek/deepseek-v4-flash",
+      "label": "b. Executor deepseek/deepseek-v4-flash",
+      "exec": 0.0007181932499999999,
+      "judgedPractice": true,
+      "capped": false,
+      "executorModel": "deepseek/deepseek-v4-flash",
+      "perPlayer": 0.7412131173333333,
+      "ranked": 0.06948872974999999,
+      "practice": 0.023162909916666665,
+      "worstFree": null,
+      "proUsage": 0.7412131173333333,
+      "pro5": 195,
+      "pro8": 111
+    },
+    {
+      "id": "c",
+      "label": "c. Free tier capped at 3 practice/day",
+      "exec": 0.003339219999999999,
+      "judgedPractice": true,
+      "capped": true,
+      "executorModel": "openai/gpt-4.1-mini",
+      "perPlayer": 0.8250859733333333,
+      "ranked": 0.07735181,
+      "practice": 0.025783936666666667,
+      "worstFree": 2.62996154,
+      "proUsage": 0.8250859733333333,
+      "pro5": 222,
+      "pro8": 125
+    },
+    {
+      "id": "abc",
+      "label": "a+b+c combined (mistralai/mistral-small-3.2-24b-instruct)",
+      "exec": 0.0006245093749999999,
+      "judgedPractice": false,
+      "capped": true,
+      "executorModel": "mistralai/mistral-small-3.2-24b-instruct",
+      "perPlayer": 0.28932089999999994,
+      "ranked": 0.06920767812499999,
+      "practice": 0.0006245093749999999,
+      "worstFree": 0.33303655624999995,
+      "proUsage": 0.7382152333333333,
+      "pro5": 76,
+      "pro8": 43
+    }
+  ]
+}

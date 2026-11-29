@@ -15,7 +15,8 @@
     "stability:run": "tsx --conditions=react-server --env-file=.env.local scripts/stability/run.ts",
     "stability:report": "tsx --conditions=react-server scripts/stability/analyze.ts",
     "stability:a1b": "tsx --conditions=react-server --env-file=.env.local scripts/stability/a1b/run.ts",
-    "stability:a1b:report": "tsx --conditions=react-server scripts/stability/a1b/analyze.ts"
+    "stability:a1b:report": "tsx --conditions=react-server scripts/stability/a1b/analyze.ts",
+    "stability:costs": "tsx --conditions=react-server scripts/stability/costs/model.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
